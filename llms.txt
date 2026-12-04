@@ -1,0 +1,21 @@
+# Chad Pickard · iPhone apps
+
+> Small iPhone apps by Chad Pickard, an independent developer in the US. Each app does one everyday job. Free to download; Pro is an optional in-app purchase (one-time unless noted). No account needed. Support: support@chadpickard.app
+
+## Apps
+
+- [Bills Due Tracker: Reminders](https://chadpickard.app/bills-due-tracker.html): bill reminders planned by paycheck, free-trial alerts, no bank link. No ads. Pro is a one-time purchase.
+- [Pocket Register: Checkbook](https://chadpickard.app/pocket-register.html): checkbook register with running balance, reconcile, recurring bills, CSV/QIF/OFX import, no bank link. iPhone, iPad and Mac. No ads. Pro is a one-time purchase.
+- [Camera to Files: Work Photos](https://chadpickard.app/camera-to-files.html): camera that saves photos, videos and scans straight into a chosen folder in Files, iCloud Drive, OneDrive or Google Drive, with automatic file names and before/after PDF job reports. No ads. Pro is a one-time purchase.
+- [Payoff Planner: Get Debt Free](https://chadpickard.app/payoff-planner.html): debt payoff plan by paycheck (snowball or avalanche) with a debt-free date, no bank link. No ads. Pro is a one-time purchase.
+- [DoseSteady: Medication Alarm](https://chadpickard.app/dosesteady.html): medication reminders and alarms that ring on Silent, refill countdowns and dose history, with family and pet profiles in Pro. Not medical advice. No ads. Pro is a one-time purchase.
+- [Home Inventory - Home Proof](https://chadpickard.app/home-proof-inventory.html): home inventory for insurance claims with photos, values, receipts and warranties, and a PDF for your insurer. No ads. Pro is a one-time purchase.
+- [FlagHour: Flat Rate Tracker](https://chadpickard.app/flaghour.html): for flat-rate auto technicians: log or scan repair orders, track flagged hours and check your paycheck. Pro is a lifetime purchase or a subscription.
+- [Feet Inch Calculator: Jobsite](https://chadpickard.app/feet-inch-calculator.html): feet-inch-fraction calculator for construction, exact to 1/64 inch, with stairs and rafters in Pro. Formerly FieldFraction. No ads. Pro is a one-time purchase.
+- [Best Hour Weather](https://chadpickard.app/best-hour-weather.html): compares three forecasts to find the best hour to go outside. Free version shows ads; Pro is a subscription.
+
+## Other pages
+
+- [Pocket Register help guide](https://chadpickard.app/support-pocket-register.html)
+- [Privacy policy (all apps)](https://chadpickard.app/privacy-policy.html)
+- [Terms of use](https://chadpickard.app/terms.html)
