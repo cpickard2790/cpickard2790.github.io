@@ -14,6 +14,11 @@
 - [Feet Inch Calculator: Jobsite](https://chadpickard.app/feet-inch-calculator.html): feet-inch-fraction calculator for construction, exact to 1/64 inch, with stairs and rafters in Pro. Formerly FieldFraction. No ads. Pro is a one-time purchase.
 - [SkyProof: Weather Models](https://chadpickard.app/best-hour-weather.html) (formerly Best Hour Weather): three forecasts side by side (NWS, the European model, Apple Weather), checked daily against the nearest weather station to show which is most accurate where you live. Free, no ads; Pro is a subscription.
 
+## Guides
+
+- [How to keep work photos out of your iPhone Camera Roll](https://chadpickard.app/keep-work-photos-out-of-camera-roll.html): save new work photos straight into a job folder in Files, iCloud Drive or Google Drive with Camera to Files, so they never go into Photos.
+- [How to know which bills each paycheck covers](https://chadpickard.app/which-bills-each-paycheck-covers.html): the rule for splitting bills between biweekly paychecks, a worked example, and Bills Due Tracker's Paycheck Plan.
+
 ## Other pages
 
 - [Pocket Register help guide](https://chadpickard.app/support-pocket-register.html)
