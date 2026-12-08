@@ -329,3 +329,7 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .out .err { color: #c0392b; font-weight: 600; }
 .out .answer.err { font-size: 1rem; letter-spacing: 0; }
 .period .locked { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+.tool .debt { grid-template-columns: 1.4fr 1fr .7fr 1fr auto; }
+@media (max-width: 480px) { .tool .debt { grid-template-columns: 1fr .7fr 1fr auto; } }
+.tool button:disabled { opacity: .45; cursor: default; }
+.tool .ro { grid-template-columns: 1.2fr 1fr 1fr auto; } @media (max-width: 480px) { .tool .ro { grid-template-columns: 1fr 1fr auto; } }

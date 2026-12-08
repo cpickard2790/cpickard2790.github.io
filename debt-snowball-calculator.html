@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6762224309, affiliate-data=pt=128038552&amp;ct=site-tool-snowball">
+  <title>Debt Snowball Calculator: Snowball vs Avalanche, Free · Chad Pickard</title>
+  <meta name="description" content="Free debt snowball calculator. Enter up to 4 debts and your extra payment to see your debt-free date, total interest, and the payoff order for snowball vs avalanche. Nothing you type is sent or saved.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/debt-snowball-calculator.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208h">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Snowball Calculator",
+  "url": "https://chadpickard.app/debt-snowball-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free debt snowball calculator. Enter up to 4 debts and your extra payment to see your debt-free date, total interest, and the payoff order for snowball vs avalanche. Nothing you type is sent or saved.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Chad Pickard",
+    "url": "https://chadpickard.app/"
+  }
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <a class="back" href="payoff-planner.html">&larr; Payoff Planner</a>
+    <h1>Debt Snowball Calculator</h1>
+    <p>See your debt-free date and the interest you'll pay with the snowball or avalanche method. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
+  </div>
+  <div class="prose">
+
+<form class="tool" id="tool" onsubmit="return false" autocomplete="off">
+  <div id="debts"></div>
+  <div><button type="button" id="add">+ Add a debt</button> <span class="dates" id="cap" hidden>Up to 4 debts here. Payoff Planner handles all of them.</span></div>
+  <label>Extra you can pay each month, on top of minimums <input type="text" id="extra" inputmode="decimal" value="300" placeholder="300"></label>
+</form>
+
+<div class="results" id="results" aria-live="polite"></div>
+
+<p class="tip"><strong>How much extra is safe each payday?</strong> That's what <a href="payoff-planner.html">Payoff Planner</a> works out: it plans around your real paychecks, after bills, minimums and the money you live on, and shows which debt to pay next. Free to download, with every payoff method and your debt-free date; the full month-by-month schedule and what-if scenarios are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6762224309?pt=128038552&amp;ct=site-tool-snowball&amp;mt=8">Get it on the App Store</a>.</p>
+
+<h2>How it works</h2>
+<ul>
+  <li><strong>Snowball</strong> pays the smallest balance first, so you see debts disappear sooner.</li>
+  <li><strong>Avalanche</strong> pays the highest interest rate first, which usually costs less interest.</li>
+  <li>Every month each debt gets its minimum, and your extra goes to the target debt. When a debt is paid off, its minimum rolls into the next one.</li>
+  <li>Interest is charged by the day (balance &times; rate &times; days &divide; 365), the same way Payoff Planner does it. This is a monthly estimate; the app plans by paycheck, so its dates can differ a little.</li>
+</ul>
+<p>Read more: <a href="payoff-planner.html">Payoff Planner: debt snowball plan by paycheck</a>.</p>
+
+<script src="assets/tools/payoff-calc.js"></script>
+<script>
+(function () {
+  var P = window.PayoffCalc, $ = function (id) { return document.getElementById(id); }, MAX = 4;
+  var example = [["Credit card", "5000", "24", "150"], ["Medical bill", "800", "0", "50"], ["Car loan", "9000", "7", "300"]];
+  var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var monthFmt = { month: "long", year: "numeric", timeZone: "UTC" };
+  function when(w) { return new Date(Date.UTC(w.y, w.m, 1)).toLocaleDateString(undefined, monthFmt); }
+  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function months(n) { var y = Math.floor(n / 12), m = n % 12; return (y ? y + (y === 1 ? " year" : " years") : "") + (y && m ? " " : "") + (m || !y ? m + (m === 1 ? " month" : " months") : ""); }
+  function addDebt(name, bal, apr, min) {
+    var rows = document.querySelectorAll(".bill"); if (rows.length >= MAX) return;
+    var row = document.createElement("div"); row.className = "bill debt";
+    row.innerHTML = '<label class="name">Debt <input type="text" class="dn" placeholder="Credit card"></label>' +
+      '<label>Balance <input type="text" class="db" inputmode="decimal" placeholder="0.00"></label>' +
+      '<label>Rate % <input type="text" class="dr" inputmode="decimal" placeholder="0"></label>' +
+      '<label>Minimum <input type="text" class="dm" inputmode="decimal" placeholder="0.00"></label>' +
+      '<button type="button" class="remove" aria-label="Remove this debt">&times;</button>';
+    row.querySelector(".dn").value = name || ""; row.querySelector(".db").value = bal || ""; row.querySelector(".dr").value = apr || ""; row.querySelector(".dm").value = min || "";
+    row.querySelector(".remove").onclick = function () { row.remove(); render(); };
+    $("debts").appendChild(row);
+  }
+  function block(label, r, base) {
+    if (!r.done) return '<div class="period"><h3><span>' + label + '</span></h3><p class="left short">These minimums never pay the debts off. Raise a minimum or the extra.</p></div>';
+    var saved = base && base.done ? base.interest - r.interest : null;
+    return '<div class="period"><h3><span>' + label + '</span><span>' + when(r.lastPaid) + '</span></h3>' +
+      '<p class="dates">Debt-free in ' + months(r.months) + '. Interest: ' + money.format(r.interest) + (saved !== null && saved > 0.005 ? ' (' + money.format(saved) + ' less than minimums only)' : '') + '</p>' +
+      '<ul>' + r.order.map(function (x, i) { return '<li><span>' + (i + 1) + '. ' + esc(x.name) + '</span><span>' + when(x.when) + '</span></li>'; }).join("") + '</ul></div>';
+  }
+  function render() {
+    var debts = [].slice.call(document.querySelectorAll(".debt")).map(function (r) {
+      return { name: r.querySelector(".dn").value.trim() || "Debt", balance: num(r.querySelector(".db").value), apr: Math.max(0, num(r.querySelector(".dr").value)), minimum: Math.max(0, num(r.querySelector(".dm").value)) };
+    }).filter(function (d) { return d.balance > 0; });
+    $("cap").hidden = document.querySelectorAll(".debt").length < MAX; $("add").disabled = !$("cap").hidden;
+    if (!debts.length) { $("results").innerHTML = ""; return; }
+    var now = new Date(), start = { y: now.getFullYear(), m: now.getMonth() }, extra = Math.max(0, num($("extra").value));
+    var base = P.simulate(debts, 0, "minimums", start);
+    var sn = P.simulate(debts, extra, "snowball", start), av = P.simulate(debts, extra, "avalanche", start);
+    var note = base.done ? '<p class="dates">Minimums only: debt-free in ' + months(base.months) + ', ' + money.format(base.interest) + ' interest.</p>' : '<p class="dates">Minimums only: never paid off.</p>';
+    $("results").innerHTML = block("Snowball (smallest balance first)", sn, base) + block("Avalanche (highest rate first)", av, base) + note +
+      '<p class="locked">&#128274; Month-by-month schedule and how much extra is safe each payday: <a href="https://apps.apple.com/app/id6762224309?pt=128038552&amp;ct=site-tool-snowball&amp;mt=8">Payoff Planner</a></p>';
+  }
+  example.forEach(function (d) { addDebt(d[0], d[1], d[2], d[3]); });
+  $("add").onclick = function () { addDebt(); render(); var r = document.querySelectorAll(".debt .dn"); if (r.length) r[r.length - 1].focus(); };
+  $("tool").addEventListener("input", render); $("tool").addEventListener("change", render);
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

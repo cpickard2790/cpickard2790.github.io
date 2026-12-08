@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6812485562, affiliate-data=pt=128038552&amp;ct=site-tool-flat-rate-check">
+  <title>Flat Rate Paycheck Checker: Were You Paid for Every Flag Hour? · Chad Pickard</title>
+  <meta name="description" content="Free flat rate paycheck checker for mechanics and technicians. Enter the hours you flagged and the hours you were paid on each repair order to see what you're short, in hours and dollars. Nothing is sent or saved.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/flat-rate-paycheck-checker.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208h">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Flat Rate Paycheck Checker",
+  "url": "https://chadpickard.app/flat-rate-paycheck-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free flat rate paycheck checker for mechanics and technicians. Enter the hours you flagged and the hours you were paid on each repair order to see what you're short, in hours and dollars. Nothing is sent or saved.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Chad Pickard",
+    "url": "https://chadpickard.app/"
+  }
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <a class="back" href="flaghour.html">&larr; FlagHour</a>
+    <h1>Flat Rate Paycheck Checker</h1>
+    <p>Were you paid for every hour you flagged? Enter your repair orders and see what's missing, in hours and dollars. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
+  </div>
+  <div class="prose">
+
+<form class="tool" id="tool" onsubmit="return false" autocomplete="off">
+  <label>Your flag rate ($ per hour) <input type="text" id="rate" inputmode="decimal" value="32" placeholder="32.00"></label>
+  <div id="ros"></div>
+  <div><button type="button" id="add">+ Add a repair order</button> <span class="dates" id="cap" hidden>Up to 5 repair orders here. FlagHour keeps every one.</span></div>
+</form>
+
+<div class="results" id="results" aria-live="polite"></div>
+
+<p class="tip"><strong>Check every paycheck, not just this one.</strong> <a href="flaghour.html">FlagHour</a> keeps your own record of every repair order and flagged hour as you work, shows which ROs the shop hasn't booked, and tracks hours changed after the fact. Free to download; comparing your pay stub with what you logged, the PDF report and full history are part of Pro. <a href="https://apps.apple.com/app/id6812485562?pt=128038552&amp;ct=site-tool-flat-rate-check&amp;mt=8">Get it on the App Store</a>.</p>
+
+<h2>How to use it</h2>
+<ol>
+  <li>Enter your flag rate.</li>
+  <li>For each repair order, enter the hours you flagged and the hours the shop actually paid or booked (from your pay stub or the shop's RO report).</li>
+  <li>The checker shows each RO that's short, the total hours missing, and what that's worth at your rate. Copy the list to bring to your service manager.</li>
+</ol>
+<p>It estimates gross pay before taxes and deductions, at one flat rate. Bonus or warranty rates aren't included. See a full example on the <a href="flaghour.html">FlagHour page</a>.</p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, MAX = 5;
+  var example = [["48213", "2.4", "2.4"], ["48220", "4.8", "0"], ["48231", "1.5", "1.2"]];
+  var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function hrs(x) { return (Math.round(x * 100) / 100).toString(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function addRO(n, f, p) {
+    if (document.querySelectorAll(".ro").length >= MAX) return;
+    var row = document.createElement("div"); row.className = "bill ro";
+    row.innerHTML = '<label class="name">RO number <input type="text" class="rn" placeholder="48213"></label>' +
+      '<label>Hours flagged <input type="text" class="rf" inputmode="decimal" placeholder="0.0"></label>' +
+      '<label>Hours paid <input type="text" class="rp" inputmode="decimal" placeholder="0.0"></label>' +
+      '<button type="button" class="remove" aria-label="Remove this repair order">&times;</button>';
+    row.querySelector(".rn").value = n || ""; row.querySelector(".rf").value = f || ""; row.querySelector(".rp").value = p || "";
+    row.querySelector(".remove").onclick = function () { row.remove(); render(); };
+    $("ros").appendChild(row);
+  }
+  function render() {
+    var rate = Math.max(0, num($("rate").value));
+    var ros = [].slice.call(document.querySelectorAll(".ro")).map(function (r, i) {
+      var f = num(r.querySelector(".rf").value), p = num(r.querySelector(".rp").value);
+      return { ro: r.querySelector(".rn").value.trim() || ("RO " + (i + 1)), flagged: f, paid: p, diff: Math.round((f - p) * 100) / 100 };
+    }).filter(function (x) { return x.flagged > 0 || x.paid > 0; });
+    $("cap").hidden = document.querySelectorAll(".ro").length < MAX; $("add").disabled = !$("cap").hidden;
+    if (!ros.length) { $("results").innerHTML = ""; return; }
+    var flagged = ros.reduce(function (t, x) { return t + x.flagged; }, 0), paid = ros.reduce(function (t, x) { return t + x.paid; }, 0);
+    var short = Math.round((flagged - paid) * 100) / 100, dollars = Math.round(short * rate * 100) / 100;
+    var off = ros.filter(function (x) { return Math.abs(x.diff) >= 0.005; });
+    var head = short > 0.005 ? "Short " + hrs(short) + " hours" : short < -0.005 ? "Paid " + hrs(-short) + " hours more than flagged" : "Every hour accounted for";
+    var lines = off.map(function (x) { return x.ro + ": flagged " + hrs(x.flagged) + ", paid " + hrs(x.paid) + " (" + (x.diff > 0 ? "short " + hrs(x.diff) : "over " + hrs(-x.diff)) + " hrs" + (rate ? ", " + money.format(Math.abs(x.diff) * rate) : "") + ")"; });
+    var copyText = "Flat rate check: flagged " + hrs(flagged) + " hrs, paid " + hrs(paid) + " hrs" + (short > 0.005 && rate ? ", short " + hrs(short) + " hrs = " + money.format(dollars) + " at " + money.format(rate) + "/hr" : "") + ".\n" + lines.join("\n");
+    $("results").innerHTML = '<div class="period"><h3><span>' + head + '</span><span>' + (short > 0.005 && rate ? money.format(dollars) : "") + '</span></h3>' +
+      '<p class="dates">Flagged ' + hrs(flagged) + ' hrs &middot; paid ' + hrs(paid) + ' hrs' + (rate ? ' &middot; at ' + money.format(rate) + '/hr' : '') + '</p>' +
+      (off.length ? '<ul>' + off.map(function (x, i) { return '<li><span>' + esc(x.ro) + '</span><span>' + (x.diff > 0 ? 'short ' : 'over ') + hrs(Math.abs(x.diff)) + ' hrs' + (rate ? ' &middot; ' + money.format(Math.abs(x.diff) * rate) : '') + '</span></li>'; }).join("") + '</ul>' : '') +
+      (off.length ? '<p><button type="button" id="copy">Copy this list</button> <span class="dates" id="copied"></span></p>' : '') + '</div>' +
+      '<p class="locked">&#128274; Save every RO, check each paycheck against your stub, and keep the history: <a href="https://apps.apple.com/app/id6812485562?pt=128038552&amp;ct=site-tool-flat-rate-check&amp;mt=8">FlagHour</a></p>';
+    var c = $("copy"); if (c) c.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(copyText) : Promise.reject()).then(function () { $("copied").textContent = "Copied"; }, function () { $("copied").textContent = "Select and copy the list above"; }); };
+  }
+  example.forEach(function (r) { addRO(r[0], r[1], r[2]); });
+  $("add").onclick = function () { addRO(); render(); var r = document.querySelectorAll(".ro .rn"); if (r.length) r[r.length - 1].focus(); };
+  $("tool").addEventListener("input", render); $("tool").addEventListener("change", render);
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
