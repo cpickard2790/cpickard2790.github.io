@@ -23,6 +23,7 @@
 
 - [How to keep work photos out of your iPhone Camera Roll](https://chadpickard.app/keep-work-photos-out-of-camera-roll.html): save new work photos straight into a job folder in Files, iCloud Drive or Google Drive with Camera to Files, so they never go into Photos.
 - [How to know which bills each paycheck covers](https://chadpickard.app/which-bills-each-paycheck-covers.html): the rule for splitting bills between biweekly paychecks, a worked example, and Bills Due Tracker's Paycheck Plan.
+- [How to track checks and payments that haven't cleared yet](https://chadpickard.app/track-checks-that-havent-cleared.html): record a payment once as uncleared in Pocket Register, see the money you really have, mark it cleared when it posts, and reconcile.
 
 ## Other pages
 
