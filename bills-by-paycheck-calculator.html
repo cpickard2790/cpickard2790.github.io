@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6758108155">
+  <title>Bills by Paycheck Calculator: Which Bills Each Paycheck Covers · Chad Pickard</title>
+  <meta name="description" content="Free bills by paycheck calculator. Enter how often you're paid and your bills, and see which bills each paycheck has to cover and what's left. Nothing you type is sent or saved.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/bills-by-paycheck-calculator.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208f">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bills by Paycheck Calculator",
+  "url": "https://chadpickard.app/bills-by-paycheck-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free bills by paycheck calculator. Enter how often you're paid and your bills, and see which bills each paycheck has to cover and what's left. Nothing you type is sent or saved.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Chad Pickard",
+    "url": "https://chadpickard.app/"
+  }
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <a class="back" href="bills-due-tracker.html">&larr; Bills Due Tracker</a>
+    <h1>Bills by Paycheck Calculator</h1>
+    <p>See which bills each paycheck has to cover, and what's left. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
+  </div>
+  <div class="prose">
+
+<form class="tool" id="tool" onsubmit="return false" autocomplete="off">
+  <div class="row">
+    <label>How often you're paid
+      <select id="freq">
+        <option value="biweekly">Every 2 weeks</option>
+        <option value="weekly">Every week</option>
+        <option value="semimonthly">Twice a month</option>
+        <option value="monthly">Once a month</option>
+      </select>
+    </label>
+    <label>A payday <input type="date" id="anchor" required></label>
+  </div>
+  <div class="row" id="semi" hidden>
+    <label>First payday of the month (day) <input type="number" id="d1" inputmode="numeric" min="1" max="31" value="1"></label>
+    <label>Second payday (day, 31 = last day) <input type="number" id="d2" inputmode="numeric" min="1" max="31" value="15"></label>
+  </div>
+  <div class="row">
+    <label>Take-home pay per check (optional) <input type="text" id="pay" inputmode="decimal" placeholder="2150.00" value="2150"></label>
+    <label>Show
+      <select id="count"><option value="3">3 paychecks</option><option value="6">6 paychecks</option><option value="12">12 paychecks</option></select>
+    </label>
+  </div>
+  <div id="bills"></div>
+  <div><button type="button" id="add">+ Add a bill</button></div>
+</form>
+
+<div class="results" id="results" aria-live="polite"></div>
+
+<h2>How it works</h2>
+<p>Each paycheck pays the bills due from its payday up to the day before your next payday. A bill due on payday itself counts under that day's check; if your deposit sometimes lands late, pay that one from the earlier check to be safe. Bills due on the 29th to 31st move to the last day in shorter months. The example above shows a $2,150 check every two weeks; change anything and the plan updates.</p>
+<p>Read the step-by-step guide: <a href="which-bills-each-paycheck-covers.html">How to know which bills each paycheck covers</a>.</p>
+
+<p class="tip"><strong>Keep this on your iPhone.</strong> <a href="bills-due-tracker.html">Bills Due Tracker</a> does this every payday, reminds you before each bill is due, and works without linking your bank. Seeing which bills fall in this paycheck is free; what's left after bills and planning 3 to 12 paychecks ahead are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6758108155">Get it on the App Store</a>.</p>
+
+<script src="assets/tools/paycheck-split.js"></script>
+<script>
+(function () {
+  var P = window.PaycheckSplit, $ = function (id) { return document.getElementById(id); };
+  var example = [["Rent", "1200", 1], ["Internet", "75", 2], ["Electric", "134", 3], ["Car payment", "389", 5], ["Streaming", "15.99", 9], ["Phone", "92", 12]];
+  var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var dateFmt = { month: "short", day: "numeric", timeZone: "UTC" };
+  function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, dateFmt); }
+  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function addBill(name, amount, day) {
+    var row = document.createElement("div"); row.className = "bill";
+    row.innerHTML = '<label class="name">Bill <input type="text" class="bn" placeholder="Rent"></label>' +
+      '<label>Amount <input type="text" class="ba" inputmode="decimal" placeholder="0.00"></label>' +
+      '<label>Due day <input type="number" class="bd" inputmode="numeric" min="1" max="31" placeholder="1"></label>' +
+      '<button type="button" class="remove" aria-label="Remove this bill">&times;</button>';
+    row.querySelector(".bn").value = name || ""; row.querySelector(".ba").value = amount || ""; row.querySelector(".bd").value = day || "";
+    row.querySelector(".remove").onclick = function () { row.remove(); render(); };
+    $("bills").appendChild(row);
+  }
+  function render() {
+    $("semi").hidden = $("freq").value !== "semimonthly";
+    var a = $("anchor").value; if (!a) { $("results").innerHTML = ""; return; }
+    var p = a.split("-").map(Number), anchor = P.ymd(p[0], p[1] - 1, p[2]);
+    var d2 = Math.round(num($("d2").value)); if (d2 >= 31) d2 = 0;
+    var bills = [].slice.call(document.querySelectorAll(".bill")).map(function (r) {
+      return { name: r.querySelector(".bn").value.trim() || "Bill", amount: num(r.querySelector(".ba").value), day: Math.min(31, Math.max(1, Math.round(num(r.querySelector(".bd").value)) || 1)) };
+    }).filter(function (b) { return b.amount > 0; });
+    var periods = P.plan({ frequency: $("freq").value, anchor: anchor, day1: Math.round(num($("d1").value)) || 1, day2: d2 }, bills, +$("count").value, num($("pay").value));
+    $("results").innerHTML = periods.map(function (q, i) {
+      var list = q.bills.length ? "<ul>" + q.bills.map(function (b) { return "<li><span>" + esc(b.name) + " &middot; due " + fmtDate(b.due) + "</span><span>" + money.format(b.amount) + "</span></li>"; }).join("") + "</ul>" : "<p class=\"dates\">No bills due in this period.</p>";
+      var left = q.left === null ? "" : '<p class="left' + (q.left < 0 ? " short" : "") + '">' + (q.left < 0 ? "Short by " + money.format(-q.left) : "Left after bills: " + money.format(q.left)) + "</p>";
+      return '<div class="period"><h3><span>' + (i === 0 ? "Paycheck on " : "Then on ") + fmtDate(q.payday) + "</span><span>" + money.format(q.total) + "</span></h3>" +
+        '<p class="dates">Covers bills due ' + fmtDate(q.payday) + " to " + fmtDate(q.lastDay) + "</p>" + list + left + "</div>";
+    }).join("");
+  }
+  var now = new Date(); $("anchor").value = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+  example.forEach(function (b) { addBill(b[0], b[1], b[2]); });
+  $("add").onclick = function () { addBill(); render(); var rows = document.querySelectorAll(".bill .bn"); rows[rows.length - 1].focus(); };
+  $("tool").addEventListener("input", render); $("tool").addEventListener("change", render);
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

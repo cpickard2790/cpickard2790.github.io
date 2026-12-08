@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6830302583">
+  <title>Feet and Inches Calculator for Construction, with Fractions · Chad Pickard</title>
+  <meta name="description" content="Free feet and inches calculator for construction. Add, subtract, multiply and divide feet, inches and fractions exactly, down to 1/64 inch. Same math as the Feet Inch Calculator: Jobsite app.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/feet-inches-fractions-calculator.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208f">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Feet and Inches Calculator",
+  "url": "https://chadpickard.app/feet-inches-fractions-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free feet and inches calculator for construction. Add, subtract, multiply and divide feet, inches and fractions exactly, down to 1/64 inch. Same math as the Feet Inch Calculator: Jobsite app.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Chad Pickard",
+    "url": "https://chadpickard.app/"
+  }
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <a class="back" href="feet-inch-calculator.html">&larr; Feet Inch Calculator: Jobsite</a>
+    <h1>Feet and Inches Calculator</h1>
+    <p>Add, subtract, multiply and divide feet, inches and fractions exactly, the way they're written on a tape. Free, nothing to install, and the same math as the iPhone app.</p>
+  </div>
+  <div class="prose">
+
+<form class="tool" id="tool" onsubmit="return false" autocomplete="off">
+  <label>Measurement or math
+    <input type="text" id="expr" class="expr" value="5' 7 3/8&quot; + 3' 9 15/16&quot;" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="hint">
+  </label>
+  <div class="keys" aria-label="Symbols">
+    <button type="button" data-k="'">'</button><button type="button" data-k='"'>"</button><button type="button" data-k="/">/</button>
+    <button type="button" data-k=" + ">+</button><button type="button" data-k=" - ">&minus;</button><button type="button" data-k=" &times; ">&times;</button>
+    <button type="button" data-k=" &divide; ">&divide;</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button>
+    <button type="button" data-k=" ">space</button><button type="button" id="back" aria-label="Delete">&#9003;</button><button type="button" id="clear">C</button>
+  </div>
+  <label>Round to
+    <select id="prec"><option value="2">1/2"</option><option value="4">1/4"</option><option value="8">1/8"</option><option value="16" selected>1/16"</option><option value="32">1/32"</option><option value="64">1/64"</option></select>
+  </label>
+  <div class="out" aria-live="polite"><div class="answer" id="answer"></div><p class="alts" id="alts"></p><p class="alts" id="note"></p></div>
+  <p id="hint" class="dates">Type feet with ' and inches with ". A space between whole inches and a fraction: 3 1/2". Use &divide; to divide; / only makes fractions. Units ft, in, yd, mm, cm and m work too.</p>
+  <div class="chips" aria-label="Examples">
+    <button type="button" data-ex="5' 7 3/8&quot; + 3' 9 15/16&quot;">Add two measurements</button>
+    <button type="button" data-ex="12' - 3' 4 5/8&quot;">Cut a piece off</button>
+    <button type="button" data-ex="10' 6&quot; &divide; 4">Split into 4 equal parts</button>
+    <button type="button" data-ex="12' &times; 10'">Area of a room</button>
+    <button type="button" data-ex="1219 mm">Millimeters to feet</button>
+  </div>
+</form>
+
+<h2>Worked examples</h2>
+<ul>
+  <li>5' 7 3/8" + 3' 9 15/16" = <strong>9'-5 5/16"</strong> (113.3125", 9.4427 ft, 2878.1 mm)</li>
+  <li>12' &minus; 3' 4 5/8" = <strong>8'-7 3/8"</strong></li>
+  <li>10' 6" &divide; 4 = <strong>2'-7 1/2"</strong> each</li>
+  <li>12' &times; 10' = <strong>120 sq ft</strong></li>
+</ul>
+<p>When a result isn't a whole number of sixteenths (or whatever you round to), the calculator shows the nearest fraction and how far off it is, so you know whether to cut a hair long or short.</p>
+
+<p class="tip"><strong>On the job site?</strong> <a href="feet-inch-calculator.html">Feet Inch Calculator: Jobsite</a> does this on your iPhone, works offline, and keeps a tape of your calculations. The calculator is free; Pro, a one-time purchase, adds Stairs, Rafters, Pitch and triangle, Materials, Landscaping and Equal spacing. <a href="https://apps.apple.com/app/id6830302583">Get it on the App Store</a>.</p>
+
+<script src="assets/tools/feetinch.js"></script>
+<script>
+(function () {
+  var F = window.FeetInch, $ = function (id) { return document.getElementById(id); }, input = $("expr");
+  var msgs = { unitMismatch: "Those don't mix: you can't add a length to a plain number, or an area to a length.", divideByZero: "Can't divide by zero.", overflow: "That number is too large.", invalidInput: "Check that number: up to 6 decimal places." };
+  function run() {
+    var text = input.value;
+    if (!text.trim()) { $("answer").textContent = ""; $("alts").textContent = ""; $("note").textContent = ""; return; }
+    try {
+      var d = F.display(F.evaluate(text), +$("prec").value, false);
+      $("answer").textContent = d.primary; $("answer").className = "answer";
+      $("alts").textContent = d.alternates.join("  \u00B7  "); $("note").textContent = d.roundingNote ? "Note: " + d.roundingNote : "";
+    } catch (e) {
+      $("answer").textContent = msgs[e.kind] || "Check the format, for example 5' 3 1/2\" + 2' 8\"";
+      $("answer").className = "answer err"; $("alts").textContent = ""; $("note").textContent = "";
+    }
+  }
+  function insert(t) {
+    var s = input.selectionStart == null ? input.value.length : input.selectionStart, e = input.selectionEnd == null ? s : input.selectionEnd;
+    input.value = input.value.slice(0, s) + t + input.value.slice(e); var p = s + t.length; input.setSelectionRange(p, p); run();
+  }
+  [].forEach.call(document.querySelectorAll(".keys [data-k]"), function (b) { b.onclick = function () { insert(b.getAttribute("data-k")); }; });
+  [].forEach.call(document.querySelectorAll(".chips [data-ex]"), function (b) { b.onclick = function () { input.value = b.getAttribute("data-ex"); run(); }; });
+  $("back").onclick = function () { var s = input.selectionStart, e = input.selectionEnd; if (s !== e) insert(""); else if (s > 0) { input.value = input.value.slice(0, s - 1) + input.value.slice(s); input.setSelectionRange(s - 1, s - 1); run(); } };
+  $("clear").onclick = function () { input.value = ""; run(); input.focus(); };
+  input.addEventListener("input", run); $("prec").addEventListener("change", run);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
+  run();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
