@@ -328,3 +328,4 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .out .alts { color: var(--muted); margin: 6px 0 0; }
 .out .err { color: #c0392b; font-weight: 600; }
 .out .answer.err { font-size: 1rem; letter-spacing: 0; }
+.period .locked { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }

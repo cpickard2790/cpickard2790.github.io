@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://chadpickard.app/bills-by-paycheck-calculator.html">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261208f">
+  <link rel="stylesheet" href="assets/site.css?v=20261208g">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,21 +72,19 @@
   </div>
   <div class="row">
     <label>Take-home pay per check (optional) <input type="text" id="pay" inputmode="decimal" placeholder="2150.00" value="2150"></label>
-    <label>Show
-      <select id="count"><option value="3">3 paychecks</option><option value="6">6 paychecks</option><option value="12">12 paychecks</option></select>
-    </label>
   </div>
   <div id="bills"></div>
   <div><button type="button" id="add">+ Add a bill</button></div>
 </form>
 
 <div class="results" id="results" aria-live="polite"></div>
+<p class="tip"><strong>Keep this plan on your iPhone.</strong> <a href="bills-due-tracker.html">Bills Due Tracker</a> updates it every payday and reminds you before each bill is due, without linking your bank. Free to download; seeing what's left on every paycheck and planning up to 12 paychecks ahead are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-tool-bills-paycheck&amp;mt=8">Get it on the App Store</a>.</p>
 
 <h2>How it works</h2>
-<p>Each paycheck pays the bills due from its payday up to the day before your next payday. A bill due on payday itself counts under that day's check; if your deposit sometimes lands late, pay that one from the earlier check to be safe. Bills due on the 29th to 31st move to the last day in shorter months. The example above shows a $2,150 check every two weeks; change anything and the plan updates.</p>
+<p>Each paycheck pays the bills due from its payday up to the day before your next payday. A bill due on payday itself counts under that day's check; if your deposit sometimes lands late, pay that one from the earlier check to be safe. Bills due on the 29th to 31st move to the last day in shorter months. The example above shows a $2,150 check every two weeks; change anything and the plan updates. This free calculator shows your next two paychecks and what's left after bills on the first one.</p>
 <p>Read the step-by-step guide: <a href="which-bills-each-paycheck-covers.html">How to know which bills each paycheck covers</a>.</p>
 
-<p class="tip"><strong>Keep this on your iPhone.</strong> <a href="bills-due-tracker.html">Bills Due Tracker</a> does this every payday, reminds you before each bill is due, and works without linking your bank. Seeing which bills fall in this paycheck is free; what's left after bills and planning 3 to 12 paychecks ahead are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-tool-bills-paycheck&amp;mt=8">Get it on the App Store</a>.</p>
+<p class="tip"><strong>In the app:</strong> seeing which bills fall in each paycheck, their total and reminders is free. What's left after bills on every paycheck, planning 3, 6 or 12 paychecks ahead, and a second job are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-tool-bills-paycheck&amp;mt=8">Get Bills Due Tracker</a>.</p>
 
 <script src="assets/tools/paycheck-split.js"></script>
 <script>
@@ -116,10 +114,12 @@
     var bills = [].slice.call(document.querySelectorAll(".bill")).map(function (r) {
       return { name: r.querySelector(".bn").value.trim() || "Bill", amount: num(r.querySelector(".ba").value), day: Math.min(31, Math.max(1, Math.round(num(r.querySelector(".bd").value)) || 1)) };
     }).filter(function (b) { return b.amount > 0; });
-    var periods = P.plan({ frequency: $("freq").value, anchor: anchor, day1: Math.round(num($("d1").value)) || 1, day2: d2 }, bills, +$("count").value, num($("pay").value));
+    var periods = P.plan({ frequency: $("freq").value, anchor: anchor, day1: Math.round(num($("d1").value)) || 1, day2: d2 }, bills, 2, num($("pay").value));
     $("results").innerHTML = periods.map(function (q, i) {
       var list = q.bills.length ? "<ul>" + q.bills.map(function (b) { return "<li><span>" + esc(b.name) + " &middot; due " + fmtDate(b.due) + "</span><span>" + money.format(b.amount) + "</span></li>"; }).join("") + "</ul>" : "<p class=\"dates\">No bills due in this period.</p>";
-      var left = q.left === null ? "" : '<p class="left' + (q.left < 0 ? " short" : "") + '">' + (q.left < 0 ? "Short by " + money.format(-q.left) : "Left after bills: " + money.format(q.left)) + "</p>";
+      var left = q.left === null ? "" : i === 0
+        ? '<p class="left' + (q.left < 0 ? " short" : "") + '">' + (q.left < 0 ? "Short by " + money.format(-q.left) : "Left after bills: " + money.format(q.left)) + "</p>"
+        : '<p class="locked">&#128274; What\'s left on every paycheck, up to 12 ahead: <a href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-tool-bills-paycheck&amp;mt=8">Bills Due Tracker Pro</a></p>';
       return '<div class="period"><h3><span>' + (i === 0 ? "Paycheck on " : "Then on ") + fmtDate(q.payday) + "</span><span>" + money.format(q.total) + "</span></h3>" +
         '<p class="dates">Covers bills due ' + fmtDate(q.payday) + " to " + fmtDate(q.lastDay) + "</p>" + list + left + "</div>";
     }).join("");
