@@ -27,6 +27,11 @@
 - [How to know which bills each paycheck covers](https://chadpickard.app/which-bills-each-paycheck-covers.html): the rule for splitting bills between biweekly paychecks, a worked example, and Bills Due Tracker's Paycheck Plan.
 - [How to track checks and payments that haven't cleared yet](https://chadpickard.app/track-checks-that-havent-cleared.html): record a payment once as uncleared in Pocket Register, see the money you really have, mark it cleared when it posts, and reconcile.
 
+## Comparisons
+
+- [Bill tracker without a subscription](https://chadpickard.app/bill-tracker-without-subscription.html): how Rocket Money, Chronicle, Bill Tracker Pro, Monarch and YNAB charge (checked Dec 2026), when a bank-linked subscription app is the better pick, and Bills Due Tracker as a pay-once alternative with no bank link.
+- [Checkbook register app without a subscription](https://chadpickard.app/checkbook-app-without-subscription.html): how popular checkbook and budget apps charge (checked Dec 2026), and Pocket Register as a pay-once check register with no bank link and no ads.
+
 ## Other pages
 
 - [Pocket Register help guide](https://chadpickard.app/support-pocket-register.html)
