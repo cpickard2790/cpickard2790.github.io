@@ -102,9 +102,11 @@
     var flagged = ros.reduce(function (t, x) { return t + x.flagged; }, 0), paid = ros.reduce(function (t, x) { return t + x.paid; }, 0);
     var short = Math.round((flagged - paid) * 100) / 100, dollars = Math.round(short * rate * 100) / 100;
     var off = ros.filter(function (x) { return Math.abs(x.diff) >= 0.005; });
-    var head = short > 0.005 ? "Short " + hrs(short) + " hours" : short < -0.005 ? "Paid " + hrs(-short) + " hours more than flagged" : "Every hour accounted for";
+    // Totals can match while single ROs are off (one short, one over): say so instead of "all accounted for".
+    var review = "Total hours match, but " + off.length + " repair order" + (off.length === 1 ? " needs" : "s need") + " review";
+    var head = short > 0.005 ? "Short " + hrs(short) + " hours" : short < -0.005 ? "Paid " + hrs(-short) + " hours more than flagged" : off.length ? review : "Every hour accounted for";
     var lines = off.map(function (x) { return x.ro + ": flagged " + hrs(x.flagged) + ", paid " + hrs(x.paid) + " (" + (x.diff > 0 ? "short " + hrs(x.diff) : "over " + hrs(-x.diff)) + " hrs" + (rate ? ", " + money.format(Math.abs(x.diff) * rate) : "") + ")"; });
-    var copyText = "Flat rate check: flagged " + hrs(flagged) + " hrs, paid " + hrs(paid) + " hrs" + (short > 0.005 && rate ? ", short " + hrs(short) + " hrs = " + money.format(dollars) + " at " + money.format(rate) + "/hr" : "") + ".\n" + lines.join("\n");
+    var copyText = "Flat rate check: flagged " + hrs(flagged) + " hrs, paid " + hrs(paid) + " hrs" + (short > 0.005 && rate ? ", short " + hrs(short) + " hrs = " + money.format(dollars) + " at " + money.format(rate) + "/hr" : "") + "." + (Math.abs(short) <= 0.005 && off.length ? " " + review + "." : "") + "\n" + lines.join("\n");
     $("results").innerHTML = '<div class="period"><h3><span>' + head + '</span><span>' + (short > 0.005 && rate ? money.format(dollars) : "") + '</span></h3>' +
       '<p class="dates">Flagged ' + hrs(flagged) + ' hrs &middot; paid ' + hrs(paid) + ' hrs' + (rate ? ' &middot; at ' + money.format(rate) + '/hr' : '') + '</p>' +
       (off.length ? '<ul>' + off.map(function (x, i) { return '<li><span>' + esc(x.ro) + '</span><span>' + (x.diff > 0 ? 'short ' : 'over ') + hrs(Math.abs(x.diff)) + ' hrs' + (rate ? ' &middot; ' + money.format(Math.abs(x.diff) * rate) : '') + '</span></li>'; }).join("") + '</ul>' : '') +
