@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6845199833, affiliate-data=pt=128038552&amp;ct=site-tool-overtime">
+  <title>Overtime Calculator: Weekly and Daily Overtime by State, Free · Chad Pickard</title>
+  <meta name="description" content="Free overtime calculator. Enter your hourly rate and the hours you worked each day to see regular, overtime and double time hours and your gross pay, with the real rules for most states, California, Alaska, Colorado, Nevada and more. Nothing you type is sent or saved.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/overtime-calculator.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208h">
+  <style>
+    #days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+    @media (min-width: 700px) { #days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Overtime Calculator",
+  "url": "https://chadpickard.app/overtime-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free overtime calculator. Enter your hourly rate and the hours you worked each day to see regular, overtime and double time hours and your gross pay, with the real rules for most states, California, Alaska, Colorado, Nevada and more. Nothing you type is sent or saved.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Chad Pickard", "url": "https://chadpickard.app/" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is overtime calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under the federal rule most states follow, every hour over 40 in a 7-day workweek is paid at one and a half times your regular rate. Some places also count overtime by the day: California pays time and a half after 8 hours in a day and double time after 12, and Alaska and Puerto Rico pay time and a half after 8 hours in a day." } },
+    { "@type": "Question", "name": "Do daily and weekly overtime count the same hours twice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Daily overtime is worked out first, and the weekly limit then counts only your regular hours, so no hour is paid as overtime twice." } },
+    { "@type": "Question", "name": "What is California's seventh-day rule?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If you work all seven days of a workweek in California, the first 8 hours on the seventh day are paid at time and a half and every hour after 8 at double time." } }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="doc-head">
+    <a class="back" href="hours-and-pay.html">&larr; Work Hours Tracker</a>
+    <h1>Overtime Calculator</h1>
+    <p>Enter your hours for one workweek and see your regular, overtime and double time hours and your gross pay, with the real rules for your state. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
+  </div>
+  <div class="prose">
+
+<form class="tool" id="tool" onsubmit="return false" autocomplete="off">
+  <label>Hourly rate ($) <input type="text" id="rate" inputmode="decimal" value="22" placeholder="22.00"></label>
+  <label>Overtime rules <select id="rule"></select></label>
+  <p class="dates" id="ruleText"></p>
+  <label>Workweek starts on
+    <select id="start"><option value="0">Sunday</option><option value="1">Monday</option></select>
+  </label>
+  <div id="days"></div>
+  <p class="dates">Hours as 8.5 or 8:30. Leave a day blank if you didn't work.</p>
+</form>
+
+<div class="results" id="results" aria-live="polite"></div>
+
+<p class="tip"><strong>Track every shift without the math.</strong> <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a> clocks you in with one tap, applies these overtime rules for you every week, and shows your pay period total and payday on one screen. Free to download, with every overtime rule; checking your pay stub against your hours on payday is part of Pro, a one-time purchase.</p>
+
+<h2>How overtime works</h2>
+<ul>
+  <li><strong>Most of the US:</strong> time and a half for every hour over 40 in a 7-day workweek. Hours don't carry over from one week to the next, and two weeks can't be averaged.</li>
+  <li><strong>Daily overtime:</strong> some places also pay overtime by the day. Daily overtime is worked out first, and the weekly limit then counts only your regular hours, so no hour is paid as overtime twice.</li>
+  <li><strong>Gross pay</strong> here is every hour at your rate, plus the extra half for each overtime hour and the extra whole for each double time hour. Taxes and deductions aren't taken out.</li>
+  <li>This calculator uses one hourly rate for the week. With two rates at one job, bonuses or shift differentials, overtime is based on a blended "regular rate"; the app works that out for you.</li>
+  <li>Overtime rules here match the ones built into Work Hours Tracker, checked against state labor department pages in December 2026. They're estimates to help you check your pay, not legal or payroll advice. Some jobs are exempt from overtime, and union contracts can pay more.</li>
+</ul>
+<p>The app also has the hospital 8/80 system, firefighter, EMS and police work periods, Mexico's rules, and your own custom rules. Read more: <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a>.</p>
+
+<script src="assets/tools/overtime.js"></script>
+<script>
+(function () {
+  var O = window.Overtime, $ = function (id) { return document.getElementById(id); };
+  var NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  // Same sentences the app shows under its overtime picker.
+  var TEXT = {
+    federal: "Time and a half after 40 hours in a workweek. This is the federal rule most states follow.",
+    california: "Time and a half after 8 hours in a day or 40 in a week, double time after 12 in a day, and special pay on the 7th straight workday.",
+    alaska: "Time and a half after 8 hours in a day or 40 in a week (employers with 4 or more workers).",
+    colorado: "Time and a half after 12 hours in a day or 40 in a week.",
+    nevada: "Time and a half after 40 in a week, and after 8 in a day if you earn under $18.00 an hour (1.5 times Nevada's minimum wage).",
+    kentucky: "Time and a half after 40 in a week. If you work all 7 days of a workweek and go over 40, every hour on the 7th day is time and a half.",
+    puertoRico: "Time and a half after 8 hours in a day or 40 in a week (if you were hired after January 26, 2017).",
+    oregonFactory: "Time and a half after 10 hours in a day or 40 in a week, in mills, factories, manufacturing and canneries.",
+    ontario: "Time and a half after 44 hours in a week.",
+    britishColumbia: "Time and a half after 8 hours in a day or 40 in a week, double time after 12 in a day.",
+    alberta: "Time and a half after 8 hours in a day or 44 in a week, whichever gives more."
+  };
+  var example = ["", "9", "9", "9", "9", "9", "4"];
+  var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function hrs(x) { return String(Math.round(x * 100) / 100); }
+  Object.keys(O.PRESETS).forEach(function (k) {
+    var o = document.createElement("option"); o.value = k; o.textContent = O.PRESETS[k].title; $("rule").appendChild(o);
+  });
+  for (var i = 0; i < 7; i++) {
+    var l = document.createElement("label"); l.className = "day";
+    l.innerHTML = '<span class="dn"></span> <input type="text" class="dh" inputmode="decimal" placeholder="0">';
+    l.querySelector(".dh").value = example[i];
+    $("days").appendChild(l);
+  }
+  function labels() {
+    var s = Number($("start").value);
+    [].forEach.call(document.querySelectorAll(".day .dn"), function (el, i) { el.textContent = NAMES[(s + i) % 7]; });
+  }
+  function render() {
+    labels();
+    var rule = $("rule").value, rate = Math.max(0, num($("rate").value));
+    $("ruleText").textContent = TEXT[rule] || "";
+    var hours = [].map.call(document.querySelectorAll(".day .dh"), function (el) { return O.parseHours(el.value); });
+    var r = O.week(hours, rate, rule);
+    if (r.hours === 0) { $("results").innerHTML = ""; return; }
+    var names = [].map.call(document.querySelectorAll(".day .dn"), function (el) { return el.textContent; });
+    var otDays = r.days.map(function (d, i) { return { d: d, n: names[i] }; }).filter(function (x) { return x.d.overtime > 0 || x.d.double > 0; });
+    var lines = '<li><span>Regular: ' + hrs(r.regular) + ' hrs &times; ' + money.format(rate) + '</span><span>' + money.format(r.regularPay) + '</span></li>' +
+      (r.overtime ? '<li><span>Overtime: ' + hrs(r.overtime) + ' hrs &times; ' + money.format(rate * 1.5) + '</span><span>' + money.format(r.overtimePay) + '</span></li>' : '') +
+      (r.double ? '<li><span>Double time: ' + hrs(r.double) + ' hrs &times; ' + money.format(rate * 2) + '</span><span>' + money.format(r.doublePay) + '</span></li>' : '');
+    $("results").innerHTML = '<div class="period"><h3><span>Gross pay for ' + hrs(r.hours) + ' hours</span><span>' + (rate ? money.format(r.gross) : '') + '</span></h3>' +
+      '<p class="dates">' + (r.overtime || r.double ? hrs(r.overtime + r.double) + ' hours of overtime this week.' : 'No overtime this week.') + (rate ? '' : ' Enter your hourly rate to see pay.') + '</p>' +
+      (rate ? '<ul>' + lines + '</ul>' : '') +
+      (otDays.length ? '<p class="dates">Overtime falls on: ' + otDays.map(function (x) { return x.n + ' (' + [x.d.overtime ? hrs(x.d.overtime) + ' OT' : '', x.d.double ? hrs(x.d.double) + ' double' : ''].filter(Boolean).join(', ') + ')'; }).join(', ') + '.</p>' : '') +
+      '</div>' +
+      '<p class="locked">&#128274; Clock in with one tap, track every week, and check your paycheck on payday: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-overtime&amp;mt=8">Work Hours Tracker</a></p>';
+  }
+  $("tool").addEventListener("input", render); $("tool").addEventListener("change", render);
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
