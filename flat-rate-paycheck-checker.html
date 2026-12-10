@@ -93,22 +93,30 @@
   }
   function render() {
     var rate = Math.max(0, num($("rate").value));
-    var ros = [].slice.call(document.querySelectorAll(".ro")).map(function (r, i) {
-      var f = num(r.querySelector(".rf").value), p = num(r.querySelector(".rp").value);
-      return { ro: r.querySelector(".rn").value.trim() || ("RO " + (i + 1)), flagged: f, paid: p, diff: Math.round((f - p) * 100) / 100 };
-    }).filter(function (x) { return x.flagged > 0 || x.paid > 0; });
+    // A blank box isn't a zero: a row with only one of its two hours filled in is left out of the
+    // totals and listed as unfinished (type 0 for "none paid"). Found by Dot, 2026-12-10.
+    var all = [].slice.call(document.querySelectorAll(".ro")).map(function (r, i) {
+      var fv = r.querySelector(".rf").value.trim(), pv = r.querySelector(".rp").value.trim();
+      var f = num(fv), p = num(pv);
+      return { ro: r.querySelector(".rn").value.trim() || ("RO " + (i + 1)), flagged: f, paid: p, diff: Math.round((f - p) * 100) / 100,
+               missing: fv === "" && pv !== "" ? "hours flagged" : pv === "" && fv !== "" ? "hours paid" : "" };
+    }).filter(function (x) { return x.missing || x.flagged > 0 || x.paid > 0; });
+    var unfinished = all.filter(function (x) { return x.missing; });
+    var ros = all.filter(function (x) { return !x.missing; });
+    var note = unfinished.length ? "Not counted yet: " + unfinished.map(function (x) { return x.ro + " (no " + x.missing + ")"; }).join(", ") + ". Enter 0 if none." : "";
     $("cap").hidden = document.querySelectorAll(".ro").length < MAX; $("add").disabled = !$("cap").hidden;
-    if (!ros.length) { $("results").innerHTML = ""; return; }
+    if (!ros.length) { $("results").innerHTML = note ? '<p class="dates">' + esc(note) + '</p>' : ""; return; }
     var flagged = ros.reduce(function (t, x) { return t + x.flagged; }, 0), paid = ros.reduce(function (t, x) { return t + x.paid; }, 0);
     var short = Math.round((flagged - paid) * 100) / 100, dollars = Math.round(short * rate * 100) / 100;
     var off = ros.filter(function (x) { return Math.abs(x.diff) >= 0.005; });
     // Totals can match while single ROs are off (one short, one over): say so instead of "all accounted for".
     var review = "Total hours match, but " + off.length + " repair order" + (off.length === 1 ? " needs" : "s need") + " review";
-    var head = short > 0.005 ? "Short " + hrs(short) + " hours" : short < -0.005 ? "Paid " + hrs(-short) + " hours more than flagged" : off.length ? review : "Every hour accounted for";
+    var head = short > 0.005 ? "Short " + hrs(short) + " hours" : short < -0.005 ? "Paid " + hrs(-short) + " hours more than flagged" : off.length ? review : unfinished.length ? "No differences in the finished rows" : "Every hour accounted for";
     var lines = off.map(function (x) { return x.ro + ": flagged " + hrs(x.flagged) + ", paid " + hrs(x.paid) + " (" + (x.diff > 0 ? "short " + hrs(x.diff) : "over " + hrs(-x.diff)) + " hrs" + (rate ? ", " + money.format(Math.abs(x.diff) * rate) : "") + ")"; });
-    var copyText = "Flat rate check: flagged " + hrs(flagged) + " hrs, paid " + hrs(paid) + " hrs" + (short > 0.005 && rate ? ", short " + hrs(short) + " hrs = " + money.format(dollars) + " at " + money.format(rate) + "/hr" : "") + "." + (Math.abs(short) <= 0.005 && off.length ? " " + review + "." : "") + "\n" + lines.join("\n");
+    var copyText = "Flat rate check: flagged " + hrs(flagged) + " hrs, paid " + hrs(paid) + " hrs" + (short > 0.005 && rate ? ", short " + hrs(short) + " hrs = " + money.format(dollars) + " at " + money.format(rate) + "/hr" : "") + "." + (Math.abs(short) <= 0.005 && off.length ? " " + review + "." : "") + "\n" + lines.join("\n") + (note ? "\n" + note : "");
     $("results").innerHTML = '<div class="period"><h3><span>' + head + '</span><span>' + (short > 0.005 && rate ? money.format(dollars) : "") + '</span></h3>' +
       '<p class="dates">Flagged ' + hrs(flagged) + ' hrs &middot; paid ' + hrs(paid) + ' hrs' + (rate ? ' &middot; at ' + money.format(rate) + '/hr' : '') + '</p>' +
+      (note ? '<p class="dates">' + esc(note) + '</p>' : '') +
       (off.length ? '<ul>' + off.map(function (x, i) { return '<li><span>' + esc(x.ro) + '</span><span>' + (x.diff > 0 ? 'short ' : 'over ') + hrs(Math.abs(x.diff)) + ' hrs' + (rate ? ' &middot; ' + money.format(Math.abs(x.diff) * rate) : '') + '</span></li>'; }).join("") + '</ul>' : '') +
       (off.length ? '<p><button type="button" id="copy">Copy this list</button> <span class="dates" id="copied"></span></p>' : '') + '</div>' +
       '<p class="locked">&#128274; Save every RO, check each paycheck against your stub, and keep the history: <a href="https://apps.apple.com/app/id6812485562?pt=128038552&amp;ct=site-tool-flat-rate-check&amp;mt=8">FlagHour</a></p>';
