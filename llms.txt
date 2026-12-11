@@ -13,6 +13,7 @@
 - [FlagHour: Flat Rate Tracker](https://chadpickard.app/flaghour.html): flat rate hours tracker for mechanics and auto technicians: log or scan repair orders, track flagged hours and check your paycheck. Pro is a lifetime purchase or a subscription.
 - [Feet Inch Calculator: Jobsite](https://chadpickard.app/feet-inch-calculator.html): feet-inch-fraction calculator for construction, exact to 1/64 inch, with stairs and rafters in Pro. Formerly FieldFraction. No ads. Pro is a one-time purchase.
 - [Work Hours Tracker: Pay & OT](https://chadpickard.app/hours-and-pay.html) (Hours & Pay): time card and hours tracker for hourly workers: clock in and out, overtime with real state rules (California daily overtime, hospital 8/80, fire and police, Canada, Mexico), pay periods, and a paycheck check against your pay stub (Pro). English and Spanish. No ads. Pro is a one-time purchase.
+- [Receipt Book & Invoice Maker](https://chadpickard.app/#receipt-book): invoice and estimate maker for small trades (handymen, cleaners, lawn care); text a PDF invoice, see who still owes you, overdue first, with payment links and QR codes. Free for 5 customers, Pro is a one-time purchase. No account, no subscription.
 - [SkyProof: Weather Models](https://chadpickard.app/best-hour-weather.html) (formerly Best Hour Weather): three forecasts side by side (NWS, the European model, Apple Weather), checked daily against the nearest weather station to show which is most accurate where you live. Free, no ads; Pro is a subscription.
 
 ## Free tools

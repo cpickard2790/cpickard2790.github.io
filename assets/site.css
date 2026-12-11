@@ -193,6 +193,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .more { font-size: 14.5px; font-weight: 600; }
 .soon { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); }
 .badge-new { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.app-card:has(.badge-new) .app-top { padding-right: 52px; }   /* keep long names clear of the badge */
 
 /* ---------- Values ---------- */
 
