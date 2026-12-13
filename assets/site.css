@@ -336,11 +336,16 @@ details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px
 .tool .ro { grid-template-columns: 1.2fr 1fr 1fr auto; } @media (max-width: 480px) { .tool .ro { grid-template-columns: 1fr 1fr auto; } }
 
 /* Comparison pages (2026-12-12) */
-.cost { margin: 18px 0 8px; display: grid; gap: 10px; }
+table.cost { display: block; width: 100%; margin: 18px 0 8px; border-collapse: collapse; }
+table.cost caption { display: block; text-align: left; margin-bottom: 10px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+table.cost thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+table.cost tbody { display: grid; gap: 10px; }
+table.cost th, table.cost td { padding: 0; text-align: left; border: 0; }
+table.cost td.amt { text-align: right; }
 .cost-row { display: grid; grid-template-columns: minmax(0, 11rem) 1fr auto; gap: 12px; align-items: center; font-size: .95rem; }
 .cost-row .who { font-weight: 600; line-height: 1.25; }
 .cost-row .who small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
-.cost-row .bar { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.cost-row .bar { display: block; height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .cost-row .bar span { display: block; height: 100%; min-width: 6px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 55%, transparent); }
 .cost-row.ours .bar span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .cost-row .amt { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; min-width: 4.5rem; }
