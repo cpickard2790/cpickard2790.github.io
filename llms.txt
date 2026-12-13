@@ -33,8 +33,18 @@
 
 ## Comparisons
 
-- [Bill tracker without a subscription](https://chadpickard.app/bill-tracker-without-subscription.html): how Rocket Money, Chronicle, Bill Tracker Pro, Monarch and YNAB charge (checked Dec 2026), when a bank-linked subscription app is the better pick, and Bills Due Tracker as a pay-once alternative with no bank link.
-- [Checkbook register app without a subscription](https://chadpickard.app/checkbook-app-without-subscription.html): how popular checkbook and budget apps charge (checked Dec 2026), and Pocket Register as a pay-once check register with no bank link and no ads.
+Prices checked on December 12, 2026 from each app's US App Store listing or pricing page. Each page says when the subscription app is the better pick.
+
+- [All comparisons](https://chadpickard.app/compare.html): index of the pages below.
+- [Checkbook register app without a subscription](https://chadpickard.app/checkbook-app-without-subscription.html): what Checkbook – Account Tracker, Checkbook – Budget & Expenses, Balance My Checkbook, YNAB and Monarch cost over 3 years, and Pocket Register (free, Pro $9.99 once, no bank link, no ads).
+- [Bill tracker without a subscription](https://chadpickard.app/bill-tracker-without-subscription.html): what Rocket Money, Chronicle, Bill Tracker Pro, Monarch and YNAB cost over 3 years, and Bills Due Tracker (free for 12 bills, Pro $12.99 once, no bank link).
+- [Debt payoff app without a subscription](https://chadpickard.app/debt-payoff-app-without-subscription.html): Debt Payoff Planner & Tracker, Debt Payoff Box and YNAB prices, and Payoff Planner (full plan free, Pro $7.99 once).
+- [Invoice app without a subscription](https://chadpickard.app/invoice-app-without-subscription.html): Invoice Simple, Invoice Maker, Invoice Fly and Joist prices, and Receipt Book (free for 5 customers with unlimited invoices, Pro $24.99 once).
+- [Hours tracker without a subscription](https://chadpickard.app/hours-tracker-without-subscription.html): Hours Tracker and Punch Time Clock prices, and Work Hours Tracker: Pay & OT (free with every overtime rule, Pro $9.99 once).
+- [Bills Due Tracker vs Rocket Money](https://chadpickard.app/bills-due-tracker-vs-rocket-money.html): no bank link and pay once, or bank-linked with subscription finding and cancelling on a monthly plan.
+- [Bills Due Tracker vs Chronicle](https://chadpickard.app/bills-due-tracker-vs-chronicle.html): paycheck planning and pay once, or Chronicle Pro's subscription with sync, sharing and a Mac app.
+- [Wallet Balance alternative](https://chadpickard.app/wallet-balance-alternative.html): Wallet Balance's last App Store update was November 2020; Pocket Register is a checkbook register that's still updated.
+- [Receipt Book vs Invoice Simple](https://chadpickard.app/receipt-book-vs-invoice-simple.html): pay once with unlimited invoices, or a monthly plan with card payments and open/paid alerts.
 
 ## Other pages
 
