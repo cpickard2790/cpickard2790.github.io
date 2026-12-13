@@ -44,6 +44,12 @@ Prices checked on December 12, 2026 from each app's US App Store listing or pric
 - [Bills Due Tracker vs Chronicle](https://chadpickard.app/bills-due-tracker-vs-chronicle.html): paycheck planning and pay once, or Chronicle Pro's subscription with sync, sharing and a Mac app.
 - [Wallet Balance alternative](https://chadpickard.app/wallet-balance-alternative.html): Wallet Balance's last App Store update was November 2020; Pocket Register is a checkbook register that's still updated.
 - [Receipt Book vs Invoice Simple](https://chadpickard.app/receipt-book-vs-invoice-simple.html): pay once with unlimited invoices, or a monthly plan with card payments and open/paid alerts.
+- [HoursTracker alternative](https://chadpickard.app/hourstracker-alternative.html): HoursTracker's free edition keeps 3 jobs and 21 days of entries; Work Hours Tracker keeps all hours free and imports HoursTracker CSV exports.
+- [Joist alternative for occasional jobs](https://chadpickard.app/joist-alternative.html): Joist Basics allows 5 documents a month on a monthly plan; Receipt Book has unlimited invoices and estimates, free for 5 customers, Pro $24.99 once.
+- [Debt Payoff Planner alternative](https://chadpickard.app/debt-payoff-planner-alternative.html): both have free plans; Payoff Planner plans from your paychecks and its Pro is $7.99 once instead of a subscription.
+- [Quicken alternative for a simple checkbook](https://chadpickard.app/quicken-alternative-checkbook.html): move a checking register from Quicken (QIF export on Windows, CSV or bank files on Mac) into Pocket Register; Pro $9.99 once instead of a yearly plan.
+- [Invoice2go alternative](https://chadpickard.app/invoice2go-alternative.html): Invoice2go needs a subscription and limits invoices per year (30 Starter, 100 Professional); Receipt Book has unlimited invoices, Pro $24.99 once.
+- [Paycheck planning without EveryDollar Premium](https://chadpickard.app/everydollar-alternative-paycheck-planning.html): EveryDollar's Paycheck Planning is a Premium feature; Bills Due Tracker's Paycheck Plan is free for 12 bills, Pro $12.99 once.
 
 ## Other pages
 
