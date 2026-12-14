@@ -73,15 +73,19 @@
     };
   }
 
-  /* "8", "8.5", "8,5", "8:30", "8h 30m" -> hours; blank or bad -> 0 */
+  /* "8", "8.5", "8,5", ".5", "8:30", "8h 30m", "8 h" -> hours; blank -> 0.
+     Anything else is NaN, so the page can flag it and leave it out of pay: a minus sign
+     ("-8", "-8:30"), exponents ("1e3"), minutes of 60 or more ("8:75"), or more than 24 hours. */
   function parseHours(v) {
     v = String(v || "").trim().toLowerCase();
     if (!v) return 0;
-    var m = v.match(/^(\d{1,2})\s*(?::|h)\s*(\d{1,2})?\s*m?$/);
-    if (m) return Math.min(24, Number(m[1]) + (m[2] ? Number(m[2]) / 60 : 0));
-    v = v.replace(",", ".").replace(/[^0-9.]/g, "");
-    var n = parseFloat(v);
-    return isFinite(n) ? Math.min(24, Math.max(0, n)) : 0;
+    var n = NaN, m = v.match(/^(\d{1,2})\s*(?::|h)\s*(?:(\d{1,2})\s*m?)?$/);
+    if (m) {
+      if (m[2] === undefined || Number(m[2]) < 60) n = Number(m[1]) + (m[2] ? Number(m[2]) / 60 : 0);
+    } else if (/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(v)) {
+      n = parseFloat(v.replace(",", "."));
+    }
+    return isFinite(n) && n >= 0 && n <= 24 ? n : NaN;
   }
 
   var api = { PRESETS: PRESETS, week: week, parseHours: parseHours };

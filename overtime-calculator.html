@@ -12,6 +12,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/site.css?v=20261208h">
   <style>
+    .day .dh.bad { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
+    .bad-note { color: #c0392b; font-weight: 600; }
     #days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
     @media (min-width: 700px) { #days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   </style>
@@ -129,15 +131,23 @@
     labels();
     var rule = $("rule").value, rate = Math.max(0, num($("rate").value));
     $("ruleText").textContent = TEXT[rule] || "";
-    var hours = [].map.call(document.querySelectorAll(".day .dh"), function (el) { return O.parseHours(el.value); });
+    var bad = [];
+    var hours = [].map.call(document.querySelectorAll(".day .dh"), function (el, i) {
+      var h = O.parseHours(el.value), invalid = isNaN(h);
+      el.classList.toggle("bad", invalid);
+      if (invalid) { el.setAttribute("aria-invalid", "true"); bad.push(i); } else el.removeAttribute("aria-invalid");
+      return invalid ? 0 : h;
+    });
     var r = O.week(hours, rate, rule);
-    if (r.hours === 0) { $("results").innerHTML = ""; return; }
+    var badNote = bad.length ? '<p class="bad-note">Check ' + bad.map(function (i) { return document.querySelectorAll(".day .dn")[i].textContent; }).join(", ") +
+      ': hours must be a number from 0 to 24, like 8, 8.5 or 8:30. Left out of the total.</p>' : '';
+    if (r.hours === 0) { $("results").innerHTML = badNote; return; }
     var names = [].map.call(document.querySelectorAll(".day .dn"), function (el) { return el.textContent; });
     var otDays = r.days.map(function (d, i) { return { d: d, n: names[i] }; }).filter(function (x) { return x.d.overtime > 0 || x.d.double > 0; });
     var lines = '<li><span>Regular: ' + hrs(r.regular) + ' hrs &times; ' + money.format(rate) + '</span><span>' + money.format(r.regularPay) + '</span></li>' +
       (r.overtime ? '<li><span>Overtime: ' + hrs(r.overtime) + ' hrs &times; ' + money.format(rate * 1.5) + '</span><span>' + money.format(r.overtimePay) + '</span></li>' : '') +
       (r.double ? '<li><span>Double time: ' + hrs(r.double) + ' hrs &times; ' + money.format(rate * 2) + '</span><span>' + money.format(r.doublePay) + '</span></li>' : '');
-    $("results").innerHTML = '<div class="period"><h3><span>Gross pay for ' + hrs(r.hours) + ' hours</span><span>' + (rate ? money.format(r.gross) : '') + '</span></h3>' +
+    $("results").innerHTML = badNote + '<div class="period"><h3><span>Gross pay for ' + hrs(r.hours) + ' hours</span><span>' + (rate ? money.format(r.gross) : '') + '</span></h3>' +
       '<p class="dates">' + (r.overtime || r.double ? hrs(r.overtime + r.double) + ' hours of overtime this week.' : 'No overtime this week.') + (rate ? '' : ' Enter your hourly rate to see pay.') + '</p>' +
       (rate ? '<ul>' + lines + '</ul>' : '') +
       (otDays.length ? '<p class="dates">Overtime falls on: ' + otDays.map(function (x) { return x.n + ' (' + [x.d.overtime ? hrs(x.d.overtime) + ' OT' : '', x.d.double ? hrs(x.d.double) + ' double' : ''].filter(Boolean).join(', ') + ')'; }).join(', ') + '.</p>' : '') +
