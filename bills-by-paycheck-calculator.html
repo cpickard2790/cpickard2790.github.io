@@ -90,7 +90,15 @@
 <script>
 (function () {
   var P = window.PaycheckSplit, $ = function (id) { return document.getElementById(id); };
-  var example = [["Rent", "1200", 1], ["Internet", "75", 2], ["Electric", "134", 3], ["Car payment", "389", 5], ["Streaming", "15.99", 9], ["Phone", "92", 12]];
+  // Sample bills spread from today's date so BOTH paychecks in the example show bills on any day the page opens
+  // (fixed days 1-12 left the first check empty mid-month; Dot D-1215-1). Days past the 28th roll to the next month's
+  // 1st-3rd so a sample never sits on a day short months don't have. The math is unchanged.
+  function sampleDay(offset) {
+    var t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + offset);
+    return d.getDate() > 28 ? 1 + (d.getDate() - 29) % 3 : d.getDate();
+  }
+  var example = [["Car payment", "389", sampleDay(2)], ["Internet", "75", sampleDay(4)], ["Streaming", "15.99", sampleDay(6)],
+                 ["Electric", "134", sampleDay(9)], ["Rent", "1200", sampleDay(16)], ["Phone", "92", sampleDay(20)]];
   var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var dateFmt = { month: "short", day: "numeric", timeZone: "UTC" };
   function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, dateFmt); }
