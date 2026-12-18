@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6845199833, affiliate-data=pt=128038552&amp;ct=site-tool-w2">
+  <title>W-2 Overtime Checker: Box 12 Code TT and No Tax on Overtime Calculator · Chad Pickard</title>
+  <meta name="description" content="Free W-2 overtime checker. Compare Box 12, code TT with your last pay stub of the year, see if it looks right, low or high, and estimate your no tax on overtime and tips deduction with the 2025-2028 limits. Nothing you type is sent or saved.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/w2-overtime-calculator.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261208h">
+  <style>
+    .w2 { --good: #1a7f37; --warn: #b4530a; --info: #2563eb; }
+    @media (prefers-color-scheme: dark) { .w2 { --good: #4ac26b; --warn: #f0a04b; --info: #6b9bff; } }
+    .w2 .field { display: grid; gap: 6px; }
+    .w2 .tool .row { align-items: end; }
+    .w2 .hint { font-weight: 400; font-size: .86rem; color: var(--muted); }
+    .w2 fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
+    .w2 legend { padding: 0; margin-bottom: 4px; font-weight: 700; font-size: 1.02rem; }
+    .w2 .tool input.bad { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
+    .w2 .bad-note { color: #c0392b; font-weight: 600; margin: 0; font-size: .92rem; }
+    .w2 .warn-note { color: var(--warn); font-weight: 600; margin: 0; font-size: .92rem; }
+    @media (max-width: 360px) { .w2 .tool .row { grid-template-columns: 1fr; } }
+    .w2 .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .82rem; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--line) 60%, transparent); }
+    .w2 .period h3 { flex-direction: column; justify-content: flex-start; gap: 2px; font-size: 1.08rem; }
+    .w2 .period.good { border-left: 4px solid var(--good); }
+    .w2 .period.warning { border-left: 4px solid var(--warn); }
+    .w2 .period.info { border-left: 4px solid var(--info); }
+    .w2 .period.good h3 { color: var(--good); }
+    .w2 .period.warning h3 { color: var(--warn); }
+    .w2 .period.info h3 { color: var(--info); }
+    .w2 .label { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .w2 .big { margin: 0 0 8px; font-size: clamp(1.55rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .w2 .period li span:last-child { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .w2 .period li.total { font-weight: 700; }
+    .w2 .period p { margin: 8px 0 0; }
+    .w2 .todo { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 10%, transparent); }
+    .w2 .todo p { margin: 0 0 6px; }
+    .w2 .todo p:last-child { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "W-2 Overtime Checker",
+  "url": "https://chadpickard.app/w2-overtime-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free W-2 overtime checker. Compare Box 12, code TT with your last pay stub of the year, see if it looks right, low or high, and estimate your no tax on overtime and tips deduction with the 2025-2028 limits. Nothing you type is sent or saved.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Chad Pickard", "url": "https://chadpickard.app/" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is code TT on a W-2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Box 12, code TT is your qualified overtime: only the extra half of time-and-a-half that federal law requires. Starting with 2026, W-2s show it, and only that amount can be deducted. The overtime deduction is up to $12,500, or $25,000 on a joint return, for tax years 2025 to 2028." } },
+    { "@type": "Question", "name": "Is my regular pay for overtime hours deductible?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Only the extra half counts. At $20 an hour, 5 hours of overtime at $30 pay $150: $100 of that is your regular pay for those hours and $50 is the extra half, so $50 qualifies, not $150. State daily overtime, double time beyond 1.5x, and union, contract or other extra premiums don't count either." } },
+    { "@type": "Question", "name": "What if code TT is missing or too low on my W-2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "From 2026 on, only the amount on your W-2 counts. No TT on a 2026 W-2 means your employer reported no qualified overtime. If TT is too low, ask your employer to check it and send a corrected W-2 (Form W-2c). Your own records, or a substitute W-2 (Form 4852), can't replace it." } },
+    { "@type": "Question", "name": "Can married filing separately claim the overtime deduction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Married couples must file jointly to claim the overtime or tips deduction; married filing separately can't claim either one. You also need a valid Social Security number." } }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc w2">
+  <div class="doc-head">
+    <a class="back" href="hours-and-pay.html">&larr; Work Hours Tracker</a>
+    <h1>W-2 Overtime Checker</h1>
+    <p>Starting with 2026, your W-2 shows qualified overtime in Box 12, code TT. Only that amount can be deducted, so it's worth a check before you file. Compare it with your last pay stub of the year, then estimate your deduction. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
+  </div>
+  <div class="prose">
+
+<p><span class="tag">Estimate, not tax advice</span></p>
+
+<h2 id="check">Check Box 12, code TT</h2>
+<form class="tool" id="checkForm" onsubmit="return false" autocomplete="off" novalidate>
+  <div class="field">
+    <label for="tt">Box 12, code TT ($)</label>
+    <span class="hint" id="ttHint">Box 12 is on the right side of the W-2: a code letter next to an amount. No TT at all means your employer reported no qualified overtime. More than one W-2? Check each one against that job's pay stub, and add them up only for the deduction below.</span>
+    <input type="text" id="tt" inputmode="decimal" placeholder="Amount" aria-describedby="ttHint">
+  </div>
+  <fieldset>
+    <legend>Your last pay stub of the year</legend>
+    <p class="hint" id="stubHint">Use the year-to-date (YTD) column of your last pay stub dated in the W-2's year. Any one of these gives an estimate; more than one gives a better check.</p>
+    <div class="row">
+      <label for="pay">Overtime pay, year to date ($)
+        <input type="text" id="pay" inputmode="decimal" placeholder="Amount" aria-describedby="stubHint">
+      </label>
+      <label for="mult">Overtime was paid at
+        <select id="mult"><option value="1.5">Time and a half</option><option value="2">Double time</option></select>
+      </label>
+    </div>
+    <div class="row">
+      <label for="hours">Overtime hours, year to date
+        <input type="text" id="hours" inputmode="decimal" placeholder="Hours" aria-describedby="stubHint">
+      </label>
+      <label for="rate">Regular hourly rate ($)
+        <input type="text" id="rate" inputmode="decimal" placeholder="Amount" aria-describedby="stubHint">
+      </label>
+    </div>
+    <div class="field">
+      <label for="premium">Overtime premium only ($)</label>
+      <span class="hint" id="premiumHint">If your stub shows it on its own line. Optional.</span>
+      <input type="text" id="premium" inputmode="decimal" placeholder="Optional" aria-describedby="premiumHint impossible">
+    </div>
+    <p class="warn-note" id="impossible" hidden></p>
+  </fieldset>
+  <p class="bad-note" id="checkBad" role="status" hidden></p>
+</form>
+
+<div class="results" id="checkResults" aria-live="polite"></div>
+
+<h2 id="deduction">Estimate your deduction</h2>
+<p>How much of your W-2 overtime and tips you could deduct, with the limits for your filing status and income.</p>
+<form class="tool" id="dedForm" onsubmit="return false" autocomplete="off" novalidate>
+  <label for="status">Filing status
+    <select id="status">
+      <option value="single">Single, head of household or qualifying surviving spouse</option>
+      <option value="marriedJointly">Married filing jointly</option>
+      <option value="marriedSeparately">Married filing separately</option>
+    </select>
+  </label>
+  <div class="field">
+    <label for="dtt">Box 12, code TT ($)</label>
+    <span class="hint" id="dttHint">All your W-2s together. On a joint return, add both spouses' W-2s.</span>
+    <input type="text" id="dtt" inputmode="decimal" placeholder="Amount" aria-describedby="dttHint">
+  </div>
+  <div class="field">
+    <label for="dtp">Qualified tips: code TP, or Form 4137 if larger ($)</label>
+    <span class="hint" id="dtpHint">Only tips from a job on the IRS list of tipped occupations, all your W-2s together. Optional.</span>
+    <input type="text" id="dtp" inputmode="decimal" placeholder="Optional" aria-describedby="dtpHint">
+  </div>
+  <div class="field">
+    <label for="magi">Income (MAGI), roughly ($)</label>
+    <span class="hint" id="magiHint">Only matters over $150,000 ($300,000 joint). Modified adjusted gross income is your adjusted gross income plus a few items most people don't have. Optional.</span>
+    <input type="text" id="magi" inputmode="decimal" placeholder="Optional" aria-describedby="magiHint">
+  </div>
+  <p class="bad-note" id="dedBad" role="status" hidden></p>
+</form>
+
+<div class="results" id="dedResults" aria-live="polite"></div>
+
+<!-- 1.2.0: this block describes Work Hours Tracker 1.2.0 (in App Review on 2026-12-17). Publish with or after that release, or reword. -->
+<p class="tip"><strong>Check TT against every shift you worked.</strong> <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a> 1.2.0 has this W-2 check built in. The quick check is free: enter your W-2 and your last pay stub's totals, or scan the stub (it's read on your iPhone and isn't saved or sent anywhere), and if TT looks short, the app writes the polite request for a corrected W-2 for you. Checking TT against every shift you logged, employer by employer, with the weeks behind it, is part of Pro, a one-time purchase. It also figures hospital 8/80 and fire and police overtime from your shifts.</p>
+
+<h2>What code TT is</h2>
+<p>Box 12, code TT is your qualified overtime: only the extra half of time-and-a-half that federal law requires. Your regular pay for those hours doesn't count, and neither do state daily overtime, double time beyond 1.5x, or union, contract or other extra premiums.</p>
+<div class="period">
+  <h3><span>Example</span></h3>
+  <p class="dates">$20 an hour, 45 hours in one week: 5 hours of overtime at $30.</p>
+  <ul>
+    <li><span>Overtime pay (5 h &times; $30)</span><span>$150</span></li>
+    <li><span>Regular pay for those hours (5 h &times; $20)</span><span>$100</span></li>
+    <li class="total"><span>Extra half the law requires (5 h &times; $10)</span><span>$50</span></li>
+  </ul>
+  <p><strong>$50 qualifies, not $150.</strong></p>
+</div>
+<p>That's why this checker counts half your regular rate for each overtime hour, or a third of time-and-a-half overtime pay ($50 of $150). For overtime paid at double time it counts a quarter: $400 of double-time pay holds $100 of the federally required extra half, if every one of those hours was federal overtime.</p>
+
+<h2>What code TP is</h2>
+<p>Box 12, code TP holds the cash tips (card tips included) you reported to your employer. Only tips from a job on the IRS list of tipped occupations count; Box 14b shows the job's code, and &ldquo;000&rdquo; means some tips came from a job that isn't on the list. Tips you didn't report to your employer but report yourself on Form 4137 can count too. The tips deduction is up to $25,000, the same on a joint return.</p>
+
+<h2>Who it's for</h2>
+<ul>
+  <li>US employees who get overtime under federal law. Exempt jobs (most salaried managers and professionals), clients and gig work don't have qualified overtime: clients and gig apps don't give you a W-2, so there's no code TT.</li>
+  <li>Tax years 2025 to 2028. 2026 W-2s are the first with code TT; employers didn't have to show it for 2025. For 2025, compare with your employer's separate statement or your last pay stub of 2025 instead.</li>
+  <li>Up to $12,500 of qualified overtime, or $25,000 on a joint return. The limit is for the whole return, across all your employers.</li>
+  <li>The deduction gets smaller when modified adjusted gross income is over $150,000 ($300,000 joint): $100 less for each full $1,000 over.</li>
+  <li>Married? You must file jointly. Married filing separately can't claim it. You also need a valid Social Security number.</li>
+  <li>A deduction lowers the income you pay tax on; it isn't money back. What it saves depends on your tax bracket.</li>
+</ul>
+
+<h2>What counts and what doesn't</h2>
+<ul>
+  <li><strong>Counts:</strong> the extra half on overtime that federal law requires, usually every hour over 40 in a workweek.</li>
+  <li><strong>Hospitals and residential care on the 8/80 system, and fire and police work periods:</strong> these are federal overtime rules too, so the overtime they require counts. Only that part counts: hours over 8 in a day or 80 in 14 days under 8/80, and hours over the work-period limit for fire and police. Overtime your employer pays beyond those limits doesn't count, so a firefighter can have a lot of overtime on the stub and little in TT.</li>
+  <li><strong>Doesn't count:</strong> state daily overtime and double time beyond the federal amount (California and others), union or contract premiums, and overtime paid to exempt workers.</li>
+  <li><strong>Federal employees:</strong> this checker and Work Hours Tracker follow the Department of Labor's overtime rules; federal employees' agency payroll can figure overtime differently.</li>
+  <li><strong>Puerto Rico:</strong> pay there is usually reported on Form 499R-2/W-2PR. A bona fide resident whose overtime pay is all excluded from US income can't claim this deduction on a US return.</li>
+</ul>
+
+<h2>If TT looks wrong</h2>
+<ul>
+  <li><strong>Too low:</strong> from 2026 on, only the amount on your W-2 counts. Ask your employer to check it and send a corrected W-2 (Form W-2c). Your own records, or a substitute W-2 (Form 4852), can't replace it.</li>
+  <li><strong>A small gap</strong> can be rounding, or overtime paid in January or December of another year: W-2s follow pay dates.</li>
+  <li><strong>Higher than the estimate:</strong> bonuses or extra pay the estimate doesn't know about raise the overtime rate. If it still looks too high, ask payroll how it was figured: only overtime premium actually paid can be deducted.</li>
+</ul>
+
+<h2>From the IRS</h2>
+<ul>
+  <li><a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf">Overtime questions and answers (FS-2026-13, PDF)</a></li>
+  <li><a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction">No Tax on Overtime</a></li>
+  <li><a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you">No Tax on Tips</a></li>
+  <li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: Working Families Tax Cuts (overtime and tips)</a></li>
+</ul>
+
+<h2>Questions</h2>
+<details>
+  <summary>What is code TT on a W-2?</summary>
+  <p>Box 12, code TT is your qualified overtime: only the extra half of time-and-a-half that federal law requires. Starting with 2026, W-2s show it, and only that amount can be deducted. The overtime deduction is up to $12,500, or $25,000 on a joint return, for tax years 2025 to 2028.</p>
+</details>
+<details>
+  <summary>Is my regular pay for overtime hours deductible?</summary>
+  <p>No. Only the extra half counts. At $20 an hour, 5 hours of overtime at $30 pay $150: $100 of that is your regular pay for those hours and $50 is the extra half, so $50 qualifies, not $150. State daily overtime, double time beyond 1.5x, and union, contract or other extra premiums don't count either.</p>
+</details>
+<details>
+  <summary>What if code TT is missing or too low on my W-2?</summary>
+  <p>From 2026 on, only the amount on your W-2 counts. No TT on a 2026 W-2 means your employer reported no qualified overtime. If TT is too low, ask your employer to check it and send a corrected W-2 (Form W-2c). Your own records, or a substitute W-2 (Form 4852), can't replace it.</p>
+</details>
+<details>
+  <summary>Can married filing separately claim the overtime deduction?</summary>
+  <p>No. Married couples must file jointly to claim the overtime or tips deduction; married filing separately can't claim either one. You also need a valid Social Security number.</p>
+</details>
+
+<!-- 1.2.0: "Work Hours Tracker 1.2.0's" math below -->
+<p class="muted"><em>Estimate, not tax advice. From 2026 on, only the amount your employer reports in Box 12, code TT of your W-2 can be deducted. The math here is the same as Work Hours Tracker 1.2.0's, with the limits from the 2026 Schedule 1-A and IRS FS-2026-13, checked December 2026. Nothing you type leaves this page or is saved.</em></p>
+
+<script src="assets/tools/w2tt.js"></script>
+<script>
+(function () {
+  var W = window.W2TT, $ = function (id) { return document.getElementById(id); }, money = W.money;
+  var dedTTTouched = false;
+
+  // Reads one field: null if blank, NaN (flagged) if it isn't an amount.
+  function read(id, bad, name) {
+    var el = $(id), v = W.parseMoney(el.value), invalid = typeof v === "number" && isNaN(v);
+    el.classList.toggle("bad", invalid);
+    if (invalid) { el.setAttribute("aria-invalid", "true"); bad.push(name); } else el.removeAttribute("aria-invalid");
+    return invalid ? null : v;
+  }
+  function badNote(id, bad) {
+    $(id).hidden = !bad.length;
+    $(id).textContent = bad.length ? "Check " + bad.join(", ") + ": enter an amount like 1234.56, with no minus sign. Left out until it's fixed." : "";
+  }
+  function li(label, value, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span>' + label + '</span><span>' + value + '</span></li>'; }
+
+  function renderCheck() {
+    var bad = [];
+    var tt = read("tt", bad, "Box 12, code TT");
+    var pay = read("pay", bad, "overtime pay");
+    var hours = read("hours", bad, "overtime hours");
+    var rate = read("rate", bad, "hourly rate");
+    var premium = read("premium", bad, "overtime premium");
+    badNote("checkBad", bad);
+    var q = W.quickStart({ overtimePay: pay, overtimeMultiplier: Number($("mult").value), overtimeHours: hours, regularRate: rate, overtimePremium: premium });
+    $("impossible").hidden = !q.hasImpossibleInput;
+    $("impossible").textContent = q.hasImpossibleInput ? W.caveatText("premiumMoreThanOvertimePay", q) : "";
+    if (!dedTTTouched) $("dtt").value = $("tt").value;
+
+    var html = "";
+    if (q.estimate !== null) {
+      var c = tt === null ? null : W.compare(tt, q);
+      if (c) {
+        var t = W.verdictText(c);
+        var ends = c.isRange && c.verdict !== "looksRight";
+        var shown = c.isRange ? money(c.estimateLow) + " – " + money(c.estimateHigh) : money(c.estimate);
+        var rows = (c.isRange && !ends) ? "" :
+          '<ul>' + li(!ends ? "Your estimate" : (c.estimate === c.estimateLow ? "Lowest estimate" : "Highest estimate"), money(c.estimate)) +
+          li("W-2 Box 12 TT", money(c.boxTT)) + '</ul>';
+        html += '<div class="period ' + t.tone + '"><h3><span>' + t.title + '</span></h3>' +
+          '<p class="label">Estimated qualified overtime</p><p class="big">' + shown + '</p>' + rows +
+          '<p>' + t.detail + '</p>';
+        if (c.suggestCorrectionLetter) {
+          html += '<div class="todo"><p><strong>What to do (2026 W-2s onward):</strong> ask your employer for a corrected W-2 (Form W-2c). Your own records, or a substitute W-2 (Form 4852), can\'t replace it. For 2025, W-2s don\'t have to show TT: figure it with your employer\'s separate statement or last pay stub and the Schedule 1-A instructions.</p>' +
+            // 1.2.0: the letter is in Work Hours Tracker 1.2.0's free quick check.
+            '<p><a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Work Hours Tracker</a> 1.2.0 writes that request for you: a short, polite letter to payroll with your numbers, free in its quick check.</p></div>';
+        }
+        html += '</div>';
+      } else {
+        html += '<div class="period"><h3><span>Estimated qualified overtime</span></h3><p class="big">' +
+          (q.isRange ? money(q.low) + " – " + money(q.high) : money(q.estimate)) + '</p><p class="dates">Enter Box 12 TT above to compare.</p></div>';
+      }
+      var how = '<ul>' +
+        (q.fromOvertimePay !== null ? li("From overtime pay", money(q.fromOvertimePay)) : "") +
+        (q.fromHoursAndRate !== null ? li("From hours and rate", money(q.fromHoursAndRate)) : "") +
+        (q.fromPremium !== null ? li("From the stub's premium", money(q.fromPremium)) : "") + '</ul>';
+      var notes = q.caveats.filter(function (k) { return k !== "premiumMoreThanOvertimePay"; })
+        .map(function (k) { return '<p class="dates">' + W.caveatText(k, q) + '</p>'; }).join("");
+      html += '<div class="period"><h3><span>How it was figured</span></h3>' + how + notes + '</div>';
+    } else if (tt !== null) {
+      html += '<div class="period"><h3><span>Now add your pay stub\'s totals</span></h3><p class="dates">Overtime pay, or overtime hours and your rate, from the year-to-date column. Then you\'ll see whether TT looks right.</p></div>';
+    }
+    $("checkResults").innerHTML = html;
+    renderDed();
+  }
+
+  function card(title, d, entered) {
+    if (!d.allowed) return '<div class="period"><h3><span>' + title + '</span></h3><p><strong>Not available when married filing separately</strong></p><p class="dates">Married couples must file jointly to claim it.</p></div>';
+    return '<div class="period good"><h3><span>' + title + '</span></h3><p class="big">' + money(d.deduction) + '</p><ul>' +
+      li(entered, money(d.reported)) +
+      li(d.reported > d.cap ? "Capped at" : "Limit", money(d.cap)) +
+      (d.reduction > 0 ? li("Less because of income over the limit", "&minus;" + money(d.reduction)) : "") +
+      li("Estimated deduction", money(d.deduction), "total") + '</ul></div>';
+  }
+
+  function renderDed() {
+    var bad = [];
+    var tt = read("dtt", bad, "Box 12, code TT");
+    var tp = read("dtp", bad, "qualified tips");
+    var magi = read("magi", bad, "income");
+    badNote("dedBad", bad);
+    var status = $("status").value, m = magi === null ? 0 : magi, html = "";
+    if (tt !== null) html += card("Overtime deduction", W.overtimeDeduction(tt, m, status), "Box 12 TT, all W-2s");
+    if (tp !== null) html += card("Tips deduction", W.tipsDeduction(tp, m, status), "Qualified tips");
+    if (html) html += '<p class="dates">Estimate, not tax advice. A deduction lowers the income you pay tax on; it isn\'t money back. What it saves depends on your tax bracket.</p>' +
+      '<p class="locked">&#128274; Check your W-2 against every shift you logged: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Work Hours Tracker</a></p>';
+    $("dedResults").innerHTML = html;
+  }
+
+  $("dtt").addEventListener("input", function () { dedTTTouched = $("dtt").value.trim() !== ""; });
+  $("checkForm").addEventListener("input", renderCheck); $("checkForm").addEventListener("change", renderCheck);
+  $("dedForm").addEventListener("input", renderDed); $("dedForm").addEventListener("change", renderDed);
+  renderCheck();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
+    <nav aria-label="Footer">
+      <a href="./#apps">Apps</a>
+      <a href="./#support">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

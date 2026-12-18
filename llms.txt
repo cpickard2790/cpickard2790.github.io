@@ -23,6 +23,7 @@
 - [Debt snowball calculator](https://chadpickard.app/debt-snowball-calculator.html): up to 4 debts; debt-free date, interest and payoff order for snowball vs avalanche, with rollover. Runs in the browser.
 - [Flat rate paycheck checker](https://chadpickard.app/flat-rate-paycheck-checker.html): hours flagged vs hours paid per repair order, and what's short in hours and dollars. Runs in the browser.
 - [Overtime calculator](https://chadpickard.app/overtime-calculator.html): hours for one workweek and an hourly rate give regular, overtime and double time hours and gross pay, with the rules for most US states (over 40 a week), California, Alaska, Colorado, Nevada, Kentucky, Puerto Rico, Oregon factories, Ontario, British Columbia and Alberta; the same math as Work Hours Tracker: Pay & OT. Runs in the browser.
+- [W-2 overtime checker](https://chadpickard.app/w2-overtime-calculator.html): compares W-2 Box 12, code TT (qualified overtime) with the year-to-date overtime on your last pay stub and says whether it looks right, low or high, then estimates the no tax on overtime and tips deductions (caps $12,500 / $25,000 joint and $25,000 for tips, phase-out over $150,000 / $300,000 MAGI, not for married filing separately); the same math as Work Hours Tracker: Pay & OT 1.2.0. Runs in the browser; nothing is sent or saved.
 
 ## Guides
 
