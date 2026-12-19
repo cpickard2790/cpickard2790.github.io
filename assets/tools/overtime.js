@@ -88,7 +88,22 @@
     return isFinite(n) && n >= 0 && n <= 24 ? n : NaN;
   }
 
-  var api = { PRESETS: PRESETS, week: week, parseHours: parseHours };
+  /* Hourly rate: "22", "22.50", "$22.50", ".5", "1,200", "1,200.50", "22,50" (comma decimal) -> dollars; blank -> 0.
+     Anything else is NaN, so the page flags it and shows no dollar totals (Dot D-1219-1, 2026-12-19:
+     "22-50" was read as $22 and "1.2.3" as $1.20): minus signs, letters, two decimal marks,
+     thousands commas not grouped by 3. A trailing "." or "," while typing ("22.") counts as whole dollars. */
+  function parseRate(v) {
+    v = String(v || "").trim();
+    if (!v) return 0;
+    v = v.replace(/^\$\s*/, "");
+    var n = NaN;
+    if (/^\d+\.?\d*$/.test(v) || /^\.\d+$/.test(v)) n = Number(v.replace(/\.$/, ""));
+    else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(v)) n = Number(v.replace(/,/g, "").replace(/\.$/, ""));
+    else if (/^\d+,\d{0,2}$/.test(v)) n = Number(v.replace(",", ".").replace(/\.$/, ""));
+    return isFinite(n) && n >= 0 ? n : NaN;
+  }
+
+  var api = { PRESETS: PRESETS, week: week, parseHours: parseHours, parseRate: parseRate };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Overtime = api;
 })(this);
