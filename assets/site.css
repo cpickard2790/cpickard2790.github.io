@@ -3326,3 +3326,20 @@ table.cost td.amt {
     animation: none;
   }
 }
+
+/* Home hero: top three apps plus the rest as icons (2026-12-19) */
+.hero-stack{display:grid;gap:14px;margin:0;align-self:center}
+.hero-stack a{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:22px;background:rgb(255 255 255 / 96%);color:#0c1324;text-decoration:none;box-shadow:0 18px 40px rgb(0 0 0 / 30%);transition:transform .2s}
+.hero-stack a:nth-child(2){margin-left:34px}.hero-stack a:nth-child(3){margin-left:12px}
+.hero-stack a:hover{transform:translateY(-2px)}
+.hero-stack img{width:60px;height:60px;border-radius:22.5%;flex:none;box-shadow:0 0 0 1px rgb(12 19 36 / 8%)}
+.hero-stack b{display:block;font-size:1.05rem;letter-spacing:-.01em}
+.hero-stack span{display:block;color:#5b667a;font-size:.9rem;line-height:1.4;margin-top:2px}
+.hero-stack em{display:block;font-style:normal;color:#0f766e;font-size:.8rem;font-weight:650;margin-top:6px}
+.hero-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0 12px}
+.hero-stack .hero-more a{display:block;padding:0;border-radius:22.5%;background:none;box-shadow:0 6px 16px rgb(0 0 0 / 35%)}
+.hero-stack .hero-more a:nth-child(n){margin-left:0}
+.hero-more img{width:40px;height:40px;border-radius:22.5%;box-shadow:0 0 0 1px rgb(255 255 255 / 14%)}
+.hero-more span{color:#cfe0ff;font-size:.85rem;font-weight:650;margin-right:4px;flex-basis:100%;margin-bottom:2px}
+@media (max-width:600px){.hero-stack a:nth-child(n){margin-left:0}.hero-more{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.hero-stack a{transition:none}.hero-stack a:hover{transform:none}}
