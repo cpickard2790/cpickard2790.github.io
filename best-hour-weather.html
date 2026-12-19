@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://chadpickard.app/best-hour-weather.html">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261219bb">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,26 +85,110 @@
   ]
 }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chadpickard.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Apps",
+      "item": "https://chadpickard.app/apps.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SkyProof",
+      "item": "https://chadpickard.app/best-hour-weather.html"
+    }
+  ]
+}
+</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chad Pickard">
+  <meta property="og:title" content="SkyProof: Which Forecast Is Right Where You Live · Chad Pickard">
+  <meta property="og:description" content="SkyProof (formerly Best Hour Weather) is an iPhone weather app that shows the National Weather Service, the European model and Apple Weather side by side, and checks every day which one was right against the nearest weather station. Free, no ads; SkyProof Pro is a subscription.">
+  <meta property="og:url" content="https://chadpickard.app/best-hour-weather.html">
+  <meta property="og:image" content="https://chadpickard.app/assets/icons/best-hour-weather.png">
+  <meta property="og:image:alt" content="SkyProof icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SkyProof: Which Forecast Is Right Where You Live · Chad Pickard">
+  <meta name="twitter:description" content="SkyProof (formerly Best Hour Weather) is an iPhone weather app that shows the National Weather Service, the European model and Apple Weather side by side, and checks every day which one was right against the nearest weather station. Free, no ads; SkyProof Pro is a subscription.">
+  <meta name="twitter:image" content="https://chadpickard.app/assets/icons/best-hour-weather.png">
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="./#apps">Apps</a>
-      <a href="./#support">Support</a>
-      <a href="privacy-policy.html">Privacy</a>
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span>Chad Pickard</span>
+    </a>
+
+    <!-- Set aria-current on the matching data-nav link in both menus. -->
+    <nav class="nav desktop-nav" aria-label="Main">
+      <a href="apps.html" data-nav="apps" aria-current="true">Apps</a>
+      <a href="tools.html" data-nav="tools">Free tools</a>
+      <a href="guides.html" data-nav="guides">Guides</a>
+      <a href="compare.html" data-nav="compare">Compare</a>
+      <a href="./#support" data-nav="support">Support</a>
     </nav>
+
+    <details class="menu">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        Menu
+      </summary>
+
+      <nav class="nav" aria-label="Mobile">
+        <a href="apps.html" data-nav="apps" aria-current="true">Apps</a>
+        <a href="tools.html" data-nav="tools">Free tools</a>
+        <a href="guides.html" data-nav="guides">Guides</a>
+        <a href="compare.html" data-nav="compare">Compare</a>
+        <a href="./#support" data-nav="support">Support</a>
+        <a href="./#contact">Contact Chad</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main class="wrap doc">
-  <div class="doc-head">
-    <a class="back" href="./#best-hour-weather">&larr; All apps</a>
-    <h1>SkyProof: Weather Models</h1>
-    <p>Which forecast gets your weather right? Three forecasts side by side, checked every day.</p>
-  </div>
+<main class="wrap doc" id="main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="./">Home</a></li>
+    <li><a href="apps.html">Apps</a></li>
+    <li aria-current="page">SkyProof</li>
+  </ol>
+</nav>
+
+  <header class="app-hero">
+    <img class="app-hero-icon" src="assets/icons/best-hour-weather.png" width="120" height="120" alt="" fetchpriority="high">
+    <div class="app-hero-body">
+      <p class="eyebrow">Forecast accuracy</p>
+      <h1>SkyProof: Weather Models</h1>
+      <p class="app-hero-tagline">Which forecast gets your weather right? Three forecasts side by side, checked every day.</p>
+      <div class="app-hero-ctas">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6763914233?pt=128038552&amp;ct=site-best-hour-weather&amp;mt=8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download on the App Store
+        </a>
+        <a class="btn btn-ghost" href="./#best-hour-weather">Get help</a>
+      </div>
+      <p class="app-hero-price">Free download</p>
+    </div>
+  </header>
   <div class="prose">
 
 <p><strong>SkyProof</strong> (formerly Best Hour Weather) is an iPhone weather app that puts three forecasts side by side, the U.S. National Weather Service, the European model and Apple Weather, and checks every day which one was right where you live, using readings from the nearest official weather station.</p>
@@ -175,21 +259,92 @@
 </details>
 
   </div>
+
+<section class="contact app-cta" aria-labelledby="get-app">
+  <h2 id="get-app">Get SkyProof: Weather Models</h2>
+  <p>Free download</p>
+  <a class="btn btn-primary" href="https://apps.apple.com/app/id6763914233?pt=128038552&amp;ct=site-best-hour-weather&amp;mt=8">Download on the App Store</a>
+</section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
-    <nav aria-label="Footer">
-      <a href="./#apps">Apps</a>
-      <a href="./#support">Support</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
+    <div class="footer-intro">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" width="36" height="36" alt="">
+        <span>Chad Pickard</span>
+      </a>
+      <p>Independent iPhone apps for your money, work and everyday life.</p>
+    </div>
+
+    <nav class="footer-grid" aria-label="Site directory">
+      <div>
+        <h2>Money &amp; planning</h2>
+        <ul>
+          <li><a href="bills-due-tracker.html">Bills Due Tracker</a></li>
+          <li><a href="pocket-register.html">Pocket Register</a></li>
+          <li><a href="payoff-planner.html">Payoff Planner</a></li>
+          <li><a class="footer-hub" href="apps.html">All iPhone apps</a></li>
+          <li><a class="footer-hub" href="compare.html">Compare apps</a></li>
+          <li><a class="footer-hub" href="guides.html">How-to guides</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Work &amp; trades</h2>
+        <ul>
+          <li><a href="camera-to-files.html">Camera to Files</a></li>
+          <li><a href="receipt-book.html">Receipt Book</a></li>
+          <li><a href="hours-and-pay.html">Work Hours Tracker</a></li>
+          <li><a href="flaghour.html">FlagHour</a></li>
+          <li><a href="feet-inch-calculator.html">Feet Inch Calculator</a></li>
+          <li><a href="./#cranklog">CrankLog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Free calculators</h2>
+        <ul>
+          <li><a href="bills-by-paycheck-calculator.html">Bills by paycheck</a></li>
+          <li><a href="debt-snowball-calculator.html">Debt snowball</a></li>
+          <li><a href="overtime-calculator.html">Overtime pay</a></li>
+          <li><a href="w2-overtime-calculator.html">W-2 overtime checker</a></li>
+          <li><a href="flat-rate-paycheck-checker.html">Flat rate paycheck</a></li>
+          <li><a href="feet-inches-fractions-calculator.html">Feet and inches</a></li>
+          <li><a class="footer-hub" href="tools.html">All free tools</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Home, health &amp; play</h2>
+        <ul>
+          <li><a href="home-proof-inventory.html">Home Proof Inventory</a></li>
+          <li><a href="dosesteady.html">DoseSteady</a></li>
+          <li><a href="best-hour-weather.html">SkyProof</a></li>
+          <li><a href="./#cryptograms">Cryptograms</a></li>
+          <li><a href="./#hollow-lantern">Hollow Lantern</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Support &amp; legal</h2>
+        <ul>
+          <li><a href="./#support">App help and FAQs</a></li>
+          <li><a href="support-pocket-register.html">Pocket Register help</a></li>
+          <li><a href="./#contact">Contact the developer</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
     </nav>
-    <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
+
+    <p class="fine">
+      © <span id="year">2026</span> Chad Pickard.
+      App Store is a service mark of Apple Inc.
+    </p>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261219" defer></script>
 </body>
 </html>

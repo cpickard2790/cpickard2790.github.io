@@ -4,220 +4,548 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chad Pickard · iPhone Apps</title>
-  <meta name="description" content="Focused iPhone apps by Chad Pickard: Pocket Register, Camera to Files, Bills Due Tracker, Payoff Planner, FlagHour and more. Support, privacy and help for every app.">
-  <meta name="theme-color" content="#050a18">
-  <meta property="og:title" content="Chad Pickard · iPhone Apps">
-  <meta property="og:description" content="Focused iPhone apps, built to respect your privacy. Support and help for every app.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Privacy-first iPhone apps for bills, budgeting, work photos, invoices, overtime and more. Free to start, with pay-once upgrades on most apps.">
+  <meta name="theme-color" content="#0b1932">
+  <link rel="canonical" href="https://chadpickard.app/">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261219b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chad Pickard">
+  <meta property="og:title" content="Chad Pickard · iPhone Apps">
+  <meta property="og:description" content="Privacy-first iPhone apps for money, work and everyday life. Free calculators, practical guides and direct developer support.">
+  <meta property="og:url" content="https://chadpickard.app/">
+  <meta property="og:image" content="https://chadpickard.app/assets/icons/bills-due-tracker.png">
+  <meta property="og:image:alt" content="Bills Due Tracker app icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chad Pickard · iPhone Apps">
+  <meta name="twitter:description" content="Independent iPhone apps for your money, work and everyday life.">
+  <meta name="twitter:image" content="https://chadpickard.app/assets/icons/bills-due-tracker.png">
+  <meta name="twitter:image:alt" content="Bills Due Tracker app icon">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://chadpickard.app/#developer",
+        "name": "Chad Pickard",
+        "url": "https://chadpickard.app/",
+        "jobTitle": "Independent iOS developer",
+        "email": "mailto:support@chadpickard.app"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://chadpickard.app/#website",
+        "url": "https://chadpickard.app/",
+        "name": "Chad Pickard",
+        "description": "Independent iPhone apps, free calculators, practical guides and developer support.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://chadpickard.app/#developer"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://chadpickard.app/#webpage",
+        "url": "https://chadpickard.app/",
+        "name": "Chad Pickard · iPhone Apps",
+        "dateModified": "2026-12-19",
+        "isPartOf": {
+          "@id": "https://chadpickard.app/#website"
+        },
+        "about": {
+          "@id": "https://chadpickard.app/#developer"
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="assets/site.js?v=20261219" defer></script>
 </head>
 <body>
 
-<header class="topbar topbar--dark">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#apps">Apps</a>
-      <a href="#support">Support</a>
-      <a href="privacy-policy.html">Privacy</a>
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span>Chad Pickard</span>
+    </a>
+    <nav class="nav desktop-nav" aria-label="Main">
+      <a href="apps.html" data-nav="apps">Apps</a>
+      <a href="tools.html" data-nav="tools">Free tools</a>
+      <a href="guides.html" data-nav="guides">Guides</a>
+      <a href="compare.html" data-nav="compare">Compare</a>
+      <a href="./#support" data-nav="support">Support</a>
     </nav>
+    <details class="menu">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        Menu
+      </summary>
+      <nav class="nav" aria-label="Mobile">
+        <a href="apps.html" data-nav="apps">Apps</a>
+        <a href="tools.html" data-nav="tools">Free tools</a>
+        <a href="guides.html" data-nav="guides">Guides</a>
+        <a href="compare.html" data-nav="compare">Compare</a>
+        <a href="./#support" data-nav="support">Support</a>
+        <a href="./#contact">Contact Chad</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <img class="hero-logo" src="assets/logo.svg" alt="CP logo">
-      <span class="eyebrow">Independent iOS developer</span>
-      <h1>Focused iPhone apps, <span class="grad">built to respect your privacy.</span></h1>
-      <p class="hero-sub">I’m Chad Pickard. I build simple, private apps for everyday life, from bills and budgeting to work and home. No accounts to create, and your data stays on your device.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#apps">Browse the apps</a>
-        <a class="btn btn-ghost" href="#support">Get support</a>
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-layout">
+      <div>
+        <span class="eyebrow">Independent iOS developer</span>
+        <h1 id="hero-title">
+          Everyday tasks.
+          <span class="grad">Simpler on iPhone.</span>
+        </h1>
+        <p class="hero-sub">
+          I’m Chad Pickard. I build privacy-first apps for managing money,
+          getting work done and keeping track of life at home.
+          Start free and pay once for Pro on most apps.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#apps">Explore the apps</a>
+          <a class="btn btn-ghost" href="tools.html">Try free tools</a>
+        </div>
+        <ul class="pills">
+          <li>No ads</li>
+          <li>No account required</li>
+          <li>Direct support</li>
+        </ul>
       </div>
-      <ul class="pills">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On-device by default</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign-up required</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Support from the developer</li>
-      </ul>
+
+      <figure class="preview">
+        <div class="preview-top">
+          <a href="bills-due-tracker.html" aria-label="Explore Bills Due Tracker">
+            <img src="assets/icons/bills-due-tracker.png"
+              width="48" height="48" alt="" fetchpriority="high">
+          </a>
+          <div>
+            <a href="bills-due-tracker.html">Bills Due Tracker</a>
+            <small>Example paycheck · Oct 23</small>
+          </div>
+        </div>
+        <div class="preview-balance">
+          <small>Take-home pay</small>
+          <strong>$2,150</strong>
+        </div>
+        <dl>
+          <div><dt>Internet · Nov 2</dt><dd>$75</dd></div>
+          <div><dt>Electric · Nov 3</dt><dd>$134</dd></div>
+          <div><dt>Car payment · Nov 5</dt><dd>$389</dd></div>
+          <div class="preview-total">
+            <dt>Left after bills</dt><dd>$1,552</dd>
+          </div>
+        </dl>
+        <figcaption>
+          A worked example. Remaining balance is a Pro feature.
+          <a href="which-bills-each-paycheck-covers.html">See how the plan works</a>.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- =================== Apps =================== -->
-  <section class="section" id="apps">
+  <section class="section" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">The apps</span>
-        <h2>Built to do one job well</h2>
-        <p>Every app is free to download, with optional Pro upgrades that unlock more.</p>
+        <h2 id="apps-title">What would you like to do?</h2>
+        <p>Choose a job, explore the app and see what’s included before you download.</p>
       </div>
 
-      <div class="apps">
-        <article class="app-card reveal">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/pocket-register.png" alt="Pocket Register app icon" width="68" height="68">
-            <div><h3>Pocket Register</h3><p class="app-cat">Finance · Checkbook</p></div>
-          </div>
-          <p class="app-desc">A fast, simple checkbook register. Track balances, recurring bills and splits, reconcile with your bank, and use the optional web companion.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6749550108?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#pocket-register">Help &amp; privacy</a>
-          </div>
-        </article>
+      <nav class="jump-links" aria-label="App categories">
+        <a href="#money">Money</a>
+        <a href="#work">Work &amp; trades</a>
+        <a href="#home-health">Home &amp; health</a>
+        <a href="#weather">Weather</a>
+        <a href="#games">Games</a>
+      </nav>
 
-        <article class="app-card reveal" style="--d:1">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/camera-to-files.png" alt="Camera to Files app icon" width="68" height="68">
-            <div><h3>Camera to Files</h3><p class="app-cat">Photo &amp; Video · Work Photos</p></div>
-          </div>
-          <p class="app-desc">Shoot photos, videos and scans straight into the folder you pick in Files, Google Drive or OneDrive, and keep your camera roll clean.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6757438740?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#shot2file">Help &amp; privacy</a>
-          </div>
-        </article>
+      <section class="group" id="money" aria-labelledby="money-title">
+        <h3 class="group-title" id="money-title">Money</h3>
+        <div class="apps">
 
-        <article class="app-card reveal" style="--d:2">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/bills-due-tracker.png" alt="Bills Due Tracker app icon" width="68" height="68">
-            <div><h3>Bills Due Tracker</h3><p class="app-cat">Finance · Reminders</p></div>
-          </div>
-          <p class="app-desc">See what’s due before payday, get a reminder before each bill, and keep a history of everything you’ve paid.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#bills-due-tracker">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="bills-due-tracker.html">
+              <img class="app-icon" src="assets/icons/bills-due-tracker.png"
+                width="64" height="64" alt="">
+              <div>
+                <h4>Bills Due Tracker</h4>
+                <span class="app-cat">Bill reminders</span>
+              </div>
+            </a>
+            <p class="app-desc">See which bills each paycheck covers and get reminders before bills and free trials are due.</p>
+            <p class="price">Free for 12 bills · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Bills Due Tracker on the App Store" href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="bills-due-tracker.html" aria-label="Bills Due Tracker features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/payoff-planner.png" alt="Payoff Planner app icon" width="68" height="68">
-            <div><h3>Payoff Planner</h3><p class="app-cat">Finance · Debt Tracker</p></div>
-          </div>
-          <p class="app-desc">A pay-period plan for getting out of debt, with a roadmap that shows when each balance reaches zero and where extra money helps most.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6762224309?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#debt-payoff-sprint">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="pocket-register.html">
+              <img class="app-icon" src="assets/icons/pocket-register.png"
+                width="64" height="64" alt="">
+              <div>
+                <h4>Pocket Register</h4>
+                <span class="app-cat">Checkbook register</span>
+              </div>
+            </a>
+            <p class="app-desc">Keep a running balance, track uncleared checks and reconcile your register with your bank statement.</p>
+            <p class="price">Free for 2 accounts and 300 transactions a year · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Pocket Register on the App Store" href="https://apps.apple.com/app/id6749550108?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="pocket-register.html" aria-label="Pocket Register features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal" style="--d:1">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/flaghour.png" alt="FlagHour app icon" width="68" height="68">
-            <div><h3>FlagHour</h3><p class="app-cat">Productivity · Flat-Rate Techs</p></div>
-          </div>
-          <p class="app-desc">For flat-rate technicians: log repair orders, track flagged hours, and check your expected pay before payday.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6812485562?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#flaghour">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="payoff-planner.html">
+              <img class="app-icon" src="assets/icons/payoff-planner.png"
+                width="64" height="64" alt="">
+              <div>
+                <h4>Payoff Planner</h4>
+                <span class="app-cat">Debt payoff</span>
+              </div>
+            </a>
+            <p class="app-desc">Build a debt payoff plan around payday and see how extra payments change your estimated debt-free date.</p>
+            <p class="price">Free to start · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Payoff Planner on the App Store" href="https://apps.apple.com/app/id6762224309?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="payoff-planner.html" aria-label="Payoff Planner features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal" style="--d:2">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/best-hour-weather.png" alt="SkyProof app icon" width="68" height="68">
-            <div><h3>SkyProof</h3><p class="app-cat">Weather · Forecast Accuracy</p></div>
-          </div>
-          <p class="app-desc">Three forecasts side by side, checked every day against the nearest weather station to show which is right where you live.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6763914233?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#best-hour-weather">Help &amp; privacy</a>
-          </div>
-        </article>
+        </div>
+      </section>
 
-        <article class="app-card reveal">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/home-proof-inventory.png" alt="Home Proof Inventory app icon" width="68" height="68">
-            <div><h3>Home Proof Inventory</h3><p class="app-cat">Utilities · Home Inventory</p></div>
-          </div>
-          <p class="app-desc">Photograph and document what you own, with receipts and warranties, before you ever need to file a claim.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6763613138?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#homeproof">Help &amp; privacy</a>
-          </div>
-        </article>
+      <section class="group" id="work" aria-labelledby="work-title">
+        <h3 class="group-title" id="work-title">Work &amp; trades</h3>
+        <div class="apps">
 
-        <article class="app-card reveal" style="--d:1">
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/dosesteady.png" alt="DoseSteady app icon" width="68" height="68">
-            <div><h3>DoseSteady</h3><p class="app-cat">Medical · Pill Reminder</p></div>
-          </div>
-          <p class="app-desc">Calm medication reminders, refill tracking and dose history, with profiles for the people (and pets) you care for.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6799980820?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#dosesteady">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="camera-to-files.html">
+              <img class="app-icon" src="assets/icons/camera-to-files.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Camera to Files</h4>
+                <span class="app-cat">Photos &amp; scans</span>
+              </div>
+            </a>
+            <p class="app-desc">Save photos, videos and scans straight into a job folder in Files, iCloud Drive, Google Drive or OneDrive.</p>
+            <p class="price">Free to start · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Camera to Files on the App Store" href="https://apps.apple.com/app/id6757438740?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="camera-to-files.html" aria-label="Camera to Files features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal" style="--d:2">
-          <span class="badge-new">New</span>
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/fieldfraction.png" alt="Feet Inch Calculator app icon" width="68" height="68">
-            <div><h3>Feet Inch Calculator</h3><p class="app-cat">Jobsite · formerly FieldFraction</p></div>
-          </div>
-          <p class="app-desc">A feet-inch-fraction calculator for the jobsite, exact to 1/64″, with a paper tape of your work and Pro tools for stairs and rafters.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6830302583?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#fieldfraction">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="receipt-book.html">
+              <img class="app-icon" src="assets/icons/receipt-book.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Receipt Book</h4>
+                <span class="app-cat">Invoices &amp; estimates</span>
+              </div>
+            </a>
+            <p class="app-desc">Text a PDF invoice or estimate before you leave the job and see which customers still owe you.</p>
+            <p class="price">Free for 5 customers · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Receipt Book on the App Store" href="https://apps.apple.com/app/id6845727983?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="receipt-book.html" aria-label="Receipt Book features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal">
-          <span class="badge-new">New</span>
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/hours-and-pay.png" alt="Work Hours Tracker: Pay &amp; OT app icon" width="68" height="68">
-            <div><h3>Work Hours Tracker</h3><p class="app-cat">Business · Hours &amp; Overtime</p></div>
-          </div>
-          <p class="app-desc">Clock in and out in a tap and see your hours, overtime and pay as you go, with your state&#8217;s real overtime rules and a payday paycheck check.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#hours-and-pay">Help &amp; privacy</a>
-          </div>
-        </article>
+          <article class="app-card reveal">
+            <a class="app-top" href="hours-and-pay.html">
+              <img class="app-icon" src="assets/icons/hours-and-pay.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Work Hours Tracker</h4>
+                <span class="app-cat">Time card &amp; overtime</span>
+              </div>
+            </a>
+            <p class="app-desc">Clock in, track your hours and overtime, and check your expected pay against your paycheck.</p>
+            <p class="price">Free for one job · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Work Hours Tracker on the App Store" href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="hours-and-pay.html" aria-label="Work Hours Tracker features">Features →</a>
+            </div>
+          </article>
 
-        <article class="app-card reveal" style="--d:1">
-          <span class="badge-new">New</span>
-          <div class="app-top">
-            <img class="app-icon" src="assets/icons/receipt-book.png" alt="Receipt Book &amp; Invoice Maker app icon" width="68" height="68">
-            <div><h3>Receipt Book &amp; Invoice Maker</h3><p class="app-cat">Business · Invoices &amp; Estimates</p></div>
-          </div>
-          <p class="app-desc">Text an invoice or estimate before you leave the job and always see who still owes you, overdue first. Customers scan a code to pay you directly.</p>
-          <div class="app-actions">
-            <a class="store" href="https://apps.apple.com/app/id6845727983?pt=128038552&amp;ct=site-home&amp;mt=8">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="more" href="#receipt-book">Help &amp; privacy</a>
-          </div>
-        </article>
-      </div>
+          <article class="app-card reveal">
+            <a class="app-top" href="flaghour.html">
+              <img class="app-icon" src="assets/icons/flaghour.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>FlagHour</h4>
+                <span class="app-cat">Flat-rate mechanics</span>
+              </div>
+            </a>
+            <p class="app-desc">Log repair orders, track flagged hours and compare the work you completed with the hours you were paid.</p>
+            <p class="price">Free to start · Lifetime purchase or subscription</p>
+            <div class="app-actions">
+              <a class="store" aria-label="FlagHour on the App Store" href="https://apps.apple.com/app/id6812485562?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="flaghour.html" aria-label="FlagHour features">Features →</a>
+            </div>
+          </article>
+
+          <article class="app-card reveal">
+            <a class="app-top" href="feet-inch-calculator.html">
+              <img class="app-icon" src="assets/icons/fieldfraction.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Feet Inch Calculator: Jobsite</h4>
+                <span class="app-cat">Construction math</span>
+              </div>
+            </a>
+            <p class="app-desc">Calculate feet, inches and fractions down to 1/64″. Keep a paper tape and use Pro tools for stairs and rafters.</p>
+            <p class="price">Free to start · One-time Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Feet Inch Calculator on the App Store" href="https://apps.apple.com/app/id6830302583?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="feet-inch-calculator.html" aria-label="Feet Inch Calculator: Jobsite features">Features →</a>
+            </div>
+          </article>
+
+          <article class="app-card reveal">
+            <a class="app-top" href="#cranklog">
+              <img class="app-icon" src="assets/icons/cranklog.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>CrankLog</h4>
+                <span class="app-cat">Vehicle maintenance</span>
+              </div>
+            </a>
+            <p class="app-desc">Track maintenance, fuel, receipts and upcoming service by date, distance or engine hours.</p>
+            <p class="price">Free for one vehicle · Pay-once Pro</p>
+            <div class="app-actions">
+              <span class="soon">Coming soon to the App Store</span>
+              <a class="more" href="#cranklog">Details →</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="group" id="home-health" aria-labelledby="home-health-title">
+        <h3 class="group-title" id="home-health-title">Home &amp; health</h3>
+        <div class="apps two">
+
+          <article class="app-card reveal">
+            <a class="app-top" href="home-proof-inventory.html">
+              <img class="app-icon" src="assets/icons/home-proof-inventory.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Home Proof Inventory</h4>
+                <span class="app-cat">Home inventory</span>
+              </div>
+            </a>
+            <p class="app-desc">Document belongings room by room with photos, values, receipts and warranties before you need to file a claim.</p>
+            <p class="price">Free download · Optional Pro</p>
+            <div class="app-actions">
+              <a class="store" aria-label="Home Proof Inventory on the App Store" href="https://apps.apple.com/app/id6763613138?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="home-proof-inventory.html" aria-label="Home Proof Inventory features">Features →</a>
+            </div>
+          </article>
+
+          <article class="app-card reveal">
+            <a class="app-top" href="dosesteady.html">
+              <img class="app-icon" src="assets/icons/dosesteady.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>DoseSteady</h4>
+                <span class="app-cat">Medication reminders</span>
+              </div>
+            </a>
+            <p class="app-desc">Keep track of medication schedules, refills and dose history for yourself and the people or pets you care for.</p>
+            <p class="price">Free download · Optional upgrades</p>
+            <div class="app-actions">
+              <a class="store" aria-label="DoseSteady on the App Store" href="https://apps.apple.com/app/id6799980820?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="dosesteady.html" aria-label="DoseSteady features">Features →</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="group" id="weather" aria-labelledby="weather-title">
+        <h3 class="group-title" id="weather-title">Weather</h3>
+        <div class="apps single">
+          <article class="app-card reveal">
+            <a class="app-top" href="best-hour-weather.html">
+              <img class="app-icon" src="assets/icons/best-hour-weather.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>SkyProof</h4>
+                <span class="app-cat">Forecast accuracy</span>
+              </div>
+            </a>
+            <div>
+              <p class="app-desc">Compare three forecasts side by side and see which one matched the weather where you live.</p>
+              <p class="price">Free download</p>
+            </div>
+            <div class="app-actions">
+              <a class="store" aria-label="SkyProof on the App Store" href="https://apps.apple.com/app/id6763914233?pt=128038552&amp;ct=site-home&amp;mt=8">App Store</a>
+              <a class="more" href="best-hour-weather.html" aria-label="SkyProof features">Features →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" id="games" aria-labelledby="games-title">
+        <h3 class="group-title" id="games-title">Games</h3>
+        <div class="apps two">
+
+          <article class="app-card reveal">
+            <a class="app-top" href="#cryptograms">
+              <img class="app-icon" src="assets/icons/cryptograms.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Cryptograms</h4>
+                <span class="app-cat">Classic quote puzzles</span>
+              </div>
+            </a>
+            <p class="app-desc">Decode quotations from classic books, solve daily puzzles or scan a cryptogram from your newspaper. Play offline at your own pace.</p>
+            <p class="price">Recent daily puzzles free · Pay-once Pro</p>
+            <div class="app-actions">
+              <span class="soon">Coming soon to the App Store</span>
+              <a class="more" href="#cryptograms">Details →</a>
+            </div>
+          </article>
+
+          <article class="app-card reveal">
+            <a class="app-top" href="#hollow-lantern">
+              <img class="app-icon" src="assets/icons/hollow-lantern.png"
+                width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h4>Hollow Lantern</h4>
+                <span class="app-cat">Offline folk-horror RPG</span>
+              </div>
+            </a>
+            <p class="app-desc">A drowned bell rings beneath Gullmouth harbor. Choose your next move in a six-chapter story for one player.</p>
+            <p class="price">Chapter 1 free · One purchase unlocks the rest</p>
+            <div class="app-actions">
+              <span class="soon">Coming soon to the App Store</span>
+              <a class="more" href="#hollow-lantern">Details →</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <p style="margin-top:28px">
+        <a class="text-link" href="apps.html">See all apps and purchase options</a>
+      </p>
     </div>
   </section>
 
-  <!-- =================== Values =================== -->
-  <section class="section">
+  <section class="section" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="values">
-        <div class="value reveal">
-          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>On-device by default</h3>
-          <p>Your data lives on your iPhone. Sync and cloud features are optional, and each app’s privacy policy explains exactly what they do.</p>
+      <div class="strip">
+        <div class="section-heading">
+          <h2 id="tools-title">Free tools</h2>
+          <a class="text-link" href="tools.html">All calculators</a>
         </div>
-        <div class="value reveal" style="--d:1">
-          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
-          <h3>Open it and go</h3>
-          <p>No sign-up, no password, no mailing list. The apps are built to be quick to learn and fast to use.</p>
-        </div>
-        <div class="value reveal" style="--d:2">
-          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg></div>
-          <h3>Talk to the developer</h3>
-          <p>Support email comes straight to me, the person who builds the apps. Your feedback shapes what gets built next.</p>
-        </div>
+        <ul class="link-grid">
+          <li><a class="list-link" href="bills-by-paycheck-calculator.html">Bills by paycheck calculator</a></li>
+          <li><a class="list-link" href="debt-snowball-calculator.html">Debt snowball calculator</a></li>
+          <li><a class="list-link" href="overtime-calculator.html">Overtime pay calculator</a></li>
+          <li><a class="list-link" href="w2-overtime-calculator.html">W-2 overtime checker</a></li>
+          <li><a class="list-link" href="flat-rate-paycheck-checker.html">Flat rate paycheck checker</a></li>
+          <li><a class="list-link" href="feet-inches-fractions-calculator.html">Feet and inches calculator</a></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- =================== Support =================== -->
+  <section class="section" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="guides-title">Practical guides</h2>
+        <a class="text-link" href="guides.html">All guides</a>
+      </div>
+      <div class="resource-grid">
+        <article class="resource reveal">
+          <span class="tag">Payday planning</span>
+          <h3><a href="which-bills-each-paycheck-covers.html">Which bills does this paycheck cover?</a></h3>
+          <p>Use two paydays and your due dates to make a plan for the money in between.</p>
+          <a class="text-link" href="which-bills-each-paycheck-covers.html">Plan your paycheck</a>
+        </article>
+        <article class="resource reveal">
+          <span class="tag">Checkbook</span>
+          <h3><a href="track-checks-that-havent-cleared.html">How to track checks that haven’t cleared</a></h3>
+          <p>Keep pending payments in your running balance while you wait for the bank to process them.</p>
+          <a class="text-link" href="track-checks-that-havent-cleared.html">Track pending payments</a>
+        </article>
+        <article class="resource reveal">
+          <span class="tag">Work photos</span>
+          <h3><a href="keep-work-photos-out-of-camera-roll.html">Keep work photos out of your camera roll</a></h3>
+          <p>Save new job photos directly into a folder you choose on your iPhone.</p>
+          <a class="text-link" href="keep-work-photos-out-of-camera-roll.html">Organize work photos</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How I build</span>
+        <h2 id="trust-title">Why pay once?</h2>
+        <p>For everyday tools you keep using, a single upgrade makes the cost easy to understand.</p>
+      </div>
+
+      <div class="values">
+        <article class="value reveal">
+          <div class="value-icon" aria-hidden="true">✓</div>
+          <h3>Try it first</h3>
+          <p>Start with the free version. Most of my apps offer a one-time purchase when you need more features. FlagHour also offers a subscription.</p>
+          <a class="text-link" href="compare.html">Compare the costs</a>
+        </article>
+
+        <article class="value reveal">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linejoin="round">
+              <path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Your data, your choices</h3>
+          <p>The apps work without creating an account with me. Each app explains its on-device storage, optional backups and connections to other services.</p>
+          <a class="text-link" href="privacy-policy.html">Read the privacy policy</a>
+        </article>
+
+        <article class="value reveal">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linejoin="round">
+              <path d="M4 5h16v11H9l-5 4V5Z"/>
+              <path d="M8 9h8M8 12h5"/>
+            </svg>
+          </div>
+          <h3>Ask the person who built it</h3>
+          <p>I’m the developer behind these apps. Support emails and feature suggestions come directly to me.</p>
+          <a class="text-link" href="#contact">Contact Chad</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="support">
     <div class="wrap">
       <div class="section-head">
@@ -524,7 +852,6 @@
     </div>
   </section>
 
-  <!-- =================== Contact =================== -->
   <section class="section" id="contact">
     <div class="wrap">
       <div class="contact reveal">
@@ -539,22 +866,80 @@
       </div>
     </div>
   </section>
+
+  <div class="wrap">
+    <p class="updated home-updated">
+      Last updated <time datetime="2026-12-19">December 19, 2026</time>
+    </p>
+  </div>
+
 </main>
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><span>Chad Pickard</span></a>
-    <nav aria-label="Footer">
-      <a href="#apps">Apps</a>
-      <a href="compare.html">Compare</a>
-      <a href="#support">Support</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
+    <div class="footer-intro">
+      <a class="brand" href="./"><img src="assets/logo.svg" width="36" height="36" alt=""><span>Chad Pickard</span></a>
+      <p>Independent iPhone apps for your money, work and everyday life.</p>
+    </div>
+    <nav class="footer-grid" aria-label="Site directory">
+      <div>
+        <h2>Money &amp; planning</h2>
+        <ul>
+          <li><a href="bills-due-tracker.html">Bills Due Tracker</a></li>
+          <li><a href="pocket-register.html">Pocket Register</a></li>
+          <li><a href="payoff-planner.html">Payoff Planner</a></li>
+          <li><a class="footer-hub" href="apps.html">All iPhone apps</a></li>
+          <li><a class="footer-hub" href="compare.html">Compare apps</a></li>
+          <li><a class="footer-hub" href="guides.html">How-to guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Work &amp; trades</h2>
+        <ul>
+          <li><a href="camera-to-files.html">Camera to Files</a></li>
+          <li><a href="receipt-book.html">Receipt Book</a></li>
+          <li><a href="hours-and-pay.html">Work Hours Tracker</a></li>
+          <li><a href="flaghour.html">FlagHour</a></li>
+          <li><a href="feet-inch-calculator.html">Feet Inch Calculator</a></li>
+          <li><a href="./#cranklog">CrankLog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Free calculators</h2>
+        <ul>
+          <li><a href="bills-by-paycheck-calculator.html">Bills by paycheck</a></li>
+          <li><a href="debt-snowball-calculator.html">Debt snowball</a></li>
+          <li><a href="overtime-calculator.html">Overtime pay</a></li>
+          <li><a href="w2-overtime-calculator.html">W-2 overtime checker</a></li>
+          <li><a href="flat-rate-paycheck-checker.html">Flat rate paycheck</a></li>
+          <li><a href="feet-inches-fractions-calculator.html">Feet and inches</a></li>
+          <li><a class="footer-hub" href="tools.html">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Home, health &amp; play</h2>
+        <ul>
+          <li><a href="home-proof-inventory.html">Home Proof Inventory</a></li>
+          <li><a href="dosesteady.html">DoseSteady</a></li>
+          <li><a href="best-hour-weather.html">SkyProof</a></li>
+          <li><a href="./#cryptograms">Cryptograms</a></li>
+          <li><a href="./#hollow-lantern">Hollow Lantern</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support &amp; legal</h2>
+        <ul>
+          <li><a href="./#support">App help and FAQs</a></li>
+          <li><a href="support-pocket-register.html">Pocket Register help</a></li>
+          <li><a href="./#contact">Contact the developer</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
     </nav>
     <p class="fine">© <span id="year">2026</span> Chad Pickard. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
 </body>
 </html>

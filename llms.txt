@@ -57,3 +57,9 @@ Prices checked on December 12, 2026 from each app's US App Store listing or pric
 - [Pocket Register help guide](https://chadpickard.app/support-pocket-register.html)
 - [Privacy policy (all apps)](https://chadpickard.app/privacy-policy.html)
 - [Terms of use](https://chadpickard.app/terms.html)
+
+## Directories
+- [All apps](https://chadpickard.app/apps.html): every iPhone app with price model and links
+- [Free tools](https://chadpickard.app/tools.html): free calculators
+- [Guides](https://chadpickard.app/guides.html): how-to guides
+- [Compare](https://chadpickard.app/compare.html): comparisons and apps without a subscription
