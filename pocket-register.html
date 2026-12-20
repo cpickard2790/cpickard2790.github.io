@@ -43,7 +43,9 @@
       { "@type": "Question", "name": "My old checkbook app stopped working. Can I move my data?",
         "acceptedAnswer": { "@type": "Answer", "text": "Usually, yes. Pocket Register imports CSV files from other apps and spreadsheets, QIF files from Quicken, Money and checkbook apps, and OFX/QFX bank downloads. You review every row before it's added, and likely duplicates are flagged." } },
       { "@type": "Question", "name": "Does it work offline?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pocket Register works fully offline and stores your register on your device. Your data only leaves it if you turn on iCloud Sync (Pro) or the separate web companion." } }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pocket Register works fully offline and your register is always stored on your device. A copy leaves it only if you turn on iCloud Sync (Pro), which uses your own private iCloud, or the web companion (Pro), which keeps a copy on its server so you can use it in a browser." } },
+      { "@type": "Question", "name": "Where is my data stored, and how do I keep my own copy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In up to three places. On your device: always; the whole register lives there and works offline. In your own iCloud: only if you turn on iCloud Sync (Pro); only you can see it, and it's how a new iPhone gets your register back (sign in with the same Apple Account, install Pocket Register, tap Restore Purchases, turn on iCloud Sync). On the web companion's server: only if you sign in at pocketregister.app with Apple and turn on Sync to web (Pro); it keeps a copy of your accounts, transactions and receipt photos so you can use them in a browser, and it's backed up nightly. Sign Out in the app's Settings stops it, and pocketregister.app, Settings, Delete account removes that copy; your device and iCloud copies stay. For a copy you hold yourself, use Settings, Data & Backup, Export, Backup, & Clear, Export CSV to Files." } }
     ]
   }
   </script>
@@ -179,7 +181,7 @@
   <li><strong>No ads:</strong> neither the free version nor Pro shows ads.</li>
   <li><strong>Free version:</strong> 2 accounts and 300 transactions a year (only entries dated in the last 12 months count), 5 recurring transactions, splits of up to 2 parts, 3 Quick Fills and 3 receipt scans to try. Reconciling, importing, monthly budgets, the Plan tab, receipt photos, CSV export and Face ID lock are all included.</li>
   <li><strong>Pro adds:</strong> unlimited accounts, transactions, recurring entries, splits and Quick Fills; receipt scanning; bill reminders and low-balance warnings; Home Screen and Lock Screen widgets; iCloud Sync; Ask (questions about your spending, answered on your device); color themes; and advanced CSV export.</li>
-  <li><strong>Privacy:</strong> no bank login and no account needed. Your register is stored on your device. It leaves your device only if you turn on iCloud Sync, which uses your own private iCloud, or the separate web companion.</li>
+  <li><strong>Privacy:</strong> no bank login, and the app needs no account. Your register is stored on your device. iCloud Sync (Pro) keeps a copy in your own private iCloud, which only you can see. The optional web companion (Pro) keeps a copy on its server so you can use your register in a browser; you sign in with Apple and can delete that copy any time. <a href="#where-data">Where your data is</a>.</li>
 </ul>
 
 <h2>How it's different</h2>
@@ -255,12 +257,23 @@
 
 <details>
   <summary>Does it work offline?</summary>
-  <p>Pocket Register works fully offline. Your register is stored on your device. It leaves your device only if you turn on iCloud Sync (Pro), which uses your own private iCloud account, or connect the separate web companion. Receipt scans and Ask questions are handled on your device.</p>
+  <p>Yes. Pocket Register works fully offline, and your register is always stored on your device. A copy leaves it only if you turn on iCloud Sync (Pro), which uses your own private iCloud account, or the web companion (Pro), which keeps a copy on its server. Receipt scans and Ask questions are handled on your device.</p>
 </details>
 
 <details>
   <summary>Does it sync between iPhone, iPad and Mac?</summary>
   <p>Yes, with Pro's iCloud Sync, which keeps your accounts and transactions the same on every device signed in to your Apple Account. Without it, your data stays on the one device.</p>
+</details>
+
+<details id="where-data">
+  <summary>Where is my data stored, and how do I keep my own copy?</summary>
+  <p>In up to three places:</p>
+  <ul>
+    <li><strong>On your device:</strong> always. The whole register lives there and works offline.</li>
+    <li><strong>In your own iCloud:</strong> only if you turn on iCloud Sync (Pro). Only you can see it. It's how a new iPhone gets your register back: sign in with the same Apple Account, install Pocket Register, tap Restore Purchases, and turn on iCloud Sync.</li>
+    <li><strong>On the web companion's server:</strong> only if you sign in at pocketregister.app with Apple and turn on Sync to web (Pro). It keeps a copy of your accounts, transactions and receipt photos so you can use them in a browser, and it's backed up nightly. Sign Out in the app's Settings stops syncing, and pocketregister.app &rsaquo; Settings &rsaquo; Delete account removes that copy. Your device and iCloud copies stay as they are.</li>
+  </ul>
+  <p>For a copy you hold yourself, use Settings &rsaquo; Data &amp; Backup &rsaquo; Export, Backup, &amp; Clear &rsaquo; Export CSV to Files, and open it in any spreadsheet. Details are in the <a href="privacy-policy.html#pocket-register">privacy policy</a>.</p>
 </details>
 
 <details>
@@ -270,7 +283,7 @@
 
 <details>
   <summary>Is there a version for my computer?</summary>
-  <p>Pocket Register runs on Macs with Apple silicon, and Pro's iCloud Sync keeps it in step with your iPhone. There is also an optional web companion at pocketregister.app for using your register and planning in a browser. It comes with Pro, with no separate subscription.</p>
+  <p>Pocket Register runs on Macs with Apple silicon, and Pro's iCloud Sync keeps it in step with your iPhone. There is also an optional web companion at pocketregister.app for using your register and planning in a browser, on a Mac or a Windows PC. It comes with Pro, with no separate subscription, and keeps a copy of your register on its server (<a href="#where-data">where your data is</a>).</p>
 </details>
 
 <details>
