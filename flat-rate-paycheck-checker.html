@@ -69,6 +69,9 @@
   <meta name="twitter:title" content="Flat Rate Paycheck Checker: Were You Paid for Every Flag Hour? · Chad Pickard">
   <meta name="twitter:description" content="Free flat rate paycheck checker for mechanics and technicians. Enter the hours you flagged and the hours you were paid on each repair order to see what you&#x27;re short, in hours and dollars. Nothing is sent or saved.">
   <meta name="twitter:image" content="https://chadpickard.app/assets/icons/flaghour.png">
+  <style>
+    .tool input.bad { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
+  </style>
 </head>
 <body>
 
@@ -145,12 +148,12 @@
 </ol>
 <p>It estimates gross pay before taxes and deductions, at one flat rate. Bonus or warranty rates aren't included. See a full example on the <a href="flaghour.html">FlagHour page</a>.</p>
 
+<script src="assets/tools/amount.js"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); }, MAX = 5;
+  var A = window.Amount, $ = function (id) { return document.getElementById(id); }, MAX = 5;
   var example = [["48213", "2.4", "2.4"], ["48220", "4.8", "0"], ["48231", "1.5", "1.2"]];
   var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
   function hrs(x) { return (Math.round(x * 100) / 100).toString(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function addRO(n, f, p) {
@@ -165,19 +168,21 @@
     $("ros").appendChild(row);
   }
   function render() {
-    var rate = Math.max(0, num($("rate").value));
+    var bad = [], rate = A.read($("rate"), bad, "flag rate");
     // A blank box isn't a zero: a row with only one of its two hours filled in is left out of the
     // totals and listed as unfinished (type 0 for "none paid"). Found by Dot, 2026-12-10.
     var all = [].slice.call(document.querySelectorAll(".ro")).map(function (r, i) {
       var fv = r.querySelector(".rf").value.trim(), pv = r.querySelector(".rp").value.trim();
-      var f = num(fv), p = num(pv);
-      return { ro: r.querySelector(".rn").value.trim() || ("RO " + (i + 1)), flagged: f, paid: p, diff: Math.round((f - p) * 100) / 100,
+      var ro = r.querySelector(".rn").value.trim() || ("RO " + (i + 1));
+      var f = A.read(r.querySelector(".rf"), bad, ro + " hours flagged"), p = A.read(r.querySelector(".rp"), bad, ro + " hours paid");
+      return { ro: ro, flagged: f, paid: p, diff: Math.round((f - p) * 100) / 100,
                missing: fv === "" && pv !== "" ? "hours flagged" : pv === "" && fv !== "" ? "hours paid" : "" };
     }).filter(function (x) { return x.missing || x.flagged > 0 || x.paid > 0; });
     var unfinished = all.filter(function (x) { return x.missing; });
     var ros = all.filter(function (x) { return !x.missing; });
     var note = unfinished.length ? "Not counted yet: " + unfinished.map(function (x) { return x.ro + " (no " + x.missing + ")"; }).join(", ") + ". Enter 0 if none." : "";
     $("cap").hidden = document.querySelectorAll(".ro").length < MAX; $("add").disabled = !$("cap").hidden;
+    if (bad.length) { $("results").innerHTML = '<p class="bad-note">Check ' + esc(bad.join(", ")) + ': enter a number like 2.4 or 32.50. Nothing is compared until it reads right.</p>'; return; }
     if (!ros.length) { $("results").innerHTML = note ? '<p class="dates">' + esc(note) + '</p>' : ""; return; }
     var flagged = ros.reduce(function (t, x) { return t + x.flagged; }, 0), paid = ros.reduce(function (t, x) { return t + x.paid; }, 0);
     var short = Math.round((flagged - paid) * 100) / 100, dollars = Math.round(short * rate * 100) / 100;

@@ -69,6 +69,9 @@
   <meta name="twitter:title" content="Debt Snowball Calculator: Snowball vs Avalanche, Free · Chad Pickard">
   <meta name="twitter:description" content="Free debt snowball calculator. Enter up to 4 debts and your extra payment to see your debt-free date, total interest, and the payoff order for snowball vs avalanche. Nothing you type is sent or saved.">
   <meta name="twitter:image" content="https://chadpickard.app/assets/icons/payoff-planner.png">
+  <style>
+    .tool input.bad { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
+  </style>
 </head>
 <body>
 
@@ -146,15 +149,15 @@
 </ul>
 <p>Read more: <a href="payoff-planner.html">Payoff Planner: debt snowball plan by paycheck</a>.</p>
 
+<script src="assets/tools/amount.js"></script>
 <script src="assets/tools/payoff-calc.js"></script>
 <script>
 (function () {
-  var P = window.PayoffCalc, $ = function (id) { return document.getElementById(id); }, MAX = 4;
+  var P = window.PayoffCalc, A = window.Amount, $ = function (id) { return document.getElementById(id); }, MAX = 4;
   var example = [["Credit card", "5000", "24", "150"], ["Medical bill", "800", "0", "50"], ["Car loan", "9000", "7", "300"]];
   var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var monthFmt = { month: "long", year: "numeric", timeZone: "UTC" };
   function when(w) { return new Date(Date.UTC(w.y, w.m, 1)).toLocaleDateString(undefined, monthFmt); }
-  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function months(n) { var y = Math.floor(n / 12), m = n % 12; return (y ? y + (y === 1 ? " year" : " years") : "") + (y && m ? " " : "") + (m || !y ? m + (m === 1 ? " month" : " months") : ""); }
   function addDebt(name, bal, apr, min) {
@@ -177,12 +180,16 @@
       '<ul>' + r.order.map(function (x, i) { return '<li><span>' + (i + 1) + '. ' + esc(x.name) + '</span><span>' + when(x.when) + '</span></li>'; }).join("") + '</ul></div>';
   }
   function render() {
-    var debts = [].slice.call(document.querySelectorAll(".debt")).map(function (r) {
-      return { name: r.querySelector(".dn").value.trim() || "Debt", balance: num(r.querySelector(".db").value), apr: Math.max(0, num(r.querySelector(".dr").value)), minimum: Math.max(0, num(r.querySelector(".dm").value)) };
+    var bad = [];
+    var debts = [].slice.call(document.querySelectorAll(".debt")).map(function (r, i) {
+      var typed = r.querySelector(".dn").value.trim(), who = typed || "debt " + (i + 1);
+      return { name: typed || "Debt", balance: A.read(r.querySelector(".db"), bad, who + " balance"), apr: A.read(r.querySelector(".dr"), bad, who + " rate"), minimum: A.read(r.querySelector(".dm"), bad, who + " minimum") };
     }).filter(function (d) { return d.balance > 0; });
     $("cap").hidden = document.querySelectorAll(".debt").length < MAX; $("add").disabled = !$("cap").hidden;
+    var extra = A.read($("extra"), bad, "extra each month");
+    if (bad.length) { $("results").innerHTML = '<p class="bad-note">Check ' + esc(bad.join(", ")) + ': enter a number like 1,200 or 24.5. No estimate is shown until it reads right.</p>'; return; }
     if (!debts.length) { $("results").innerHTML = ""; return; }
-    var now = new Date(), start = { y: now.getFullYear(), m: now.getMonth() }, extra = Math.max(0, num($("extra").value));
+    var now = new Date(), start = { y: now.getFullYear(), m: now.getMonth() };
     var base = P.simulate(debts, 0, "minimums", start);
     var sn = P.simulate(debts, extra, "snowball", start), av = P.simulate(debts, extra, "avalanche", start);
     var note = base.done ? '<p class="dates">Minimums only: debt-free in ' + months(base.months) + ', ' + money.format(base.interest) + ' interest.</p>' : '<p class="dates">Minimums only: never paid off.</p>';

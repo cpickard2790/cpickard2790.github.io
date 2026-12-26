@@ -69,6 +69,9 @@
   <meta name="twitter:title" content="Bills by Paycheck Calculator: Which Bills Each Paycheck Covers · Chad Pickard">
   <meta name="twitter:description" content="Free bills by paycheck calculator. Enter how often you&#x27;re paid and your bills, and see which bills each paycheck has to cover and what&#x27;s left. Nothing you type is sent or saved.">
   <meta name="twitter:image" content="https://chadpickard.app/assets/icons/bills-due-tracker.png">
+  <style>
+    .tool input.bad { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, .25); }
+  </style>
 </head>
 <body>
 
@@ -159,10 +162,11 @@
 
 <p class="tip"><strong>In the app:</strong> seeing which bills fall in each paycheck, their total and reminders is free. What's left after bills on every paycheck, planning 3, 6 or 12 paychecks ahead, and a second job are part of Pro, a one-time purchase. <a href="https://apps.apple.com/app/id6758108155?pt=128038552&amp;ct=site-tool-bills-paycheck&amp;mt=8">Get Bills Due Tracker</a>.</p>
 
+<script src="assets/tools/amount.js"></script>
 <script src="assets/tools/paycheck-split.js"></script>
 <script>
 (function () {
-  var P = window.PaycheckSplit, $ = function (id) { return document.getElementById(id); };
+  var P = window.PaycheckSplit, A = window.Amount, $ = function (id) { return document.getElementById(id); };
   // Sample bills spread from today's date so BOTH paychecks in the example show bills on any day the page opens
   // (fixed days 1-12 left the first check empty mid-month; Dot D-1215-1). Days past the 28th roll to the next month's
   // 1st-3rd so a sample never sits on a day short months don't have. The math is unchanged.
@@ -175,7 +179,6 @@
   var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var dateFmt = { month: "short", day: "numeric", timeZone: "UTC" };
   function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, dateFmt); }
-  function num(v) { v = String(v || "").replace(/[^0-9.,-]/g, ""); if (v.indexOf(",") > -1 && v.indexOf(".") === -1 && /,\d{1,2}$/.test(v)) v = v.replace(",", "."); v = v.replace(/,/g, ""); var n = parseFloat(v); return isFinite(n) ? n : 0; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function addBill(name, amount, day) {
     var row = document.createElement("div"); row.className = "bill";
@@ -191,11 +194,14 @@
     $("semi").hidden = $("freq").value !== "semimonthly";
     var a = $("anchor").value; if (!a) { $("results").innerHTML = ""; return; }
     var p = a.split("-").map(Number), anchor = P.ymd(p[0], p[1] - 1, p[2]);
-    var d2 = Math.round(num($("d2").value)); if (d2 >= 31) d2 = 0;
-    var bills = [].slice.call(document.querySelectorAll(".bill")).map(function (r) {
-      return { name: r.querySelector(".bn").value.trim() || "Bill", amount: num(r.querySelector(".ba").value), day: Math.min(31, Math.max(1, Math.round(num(r.querySelector(".bd").value)) || 1)) };
+    var d2 = Math.round(Number($("d2").value) || 0); if (d2 >= 31) d2 = 0;
+    var bad = [], pay = A.read($("pay"), bad, "take-home pay");
+    var bills = [].slice.call(document.querySelectorAll(".bill")).map(function (r, i) {
+      var typed = r.querySelector(".bn").value.trim();
+      return { name: typed || "Bill", amount: A.read(r.querySelector(".ba"), bad, (typed || "bill " + (i + 1)) + " amount"), day: Math.min(31, Math.max(1, Math.round(Number(r.querySelector(".bd").value)) || 1)) };
     }).filter(function (b) { return b.amount > 0; });
-    var periods = P.plan({ frequency: $("freq").value, anchor: anchor, day1: Math.round(num($("d1").value)) || 1, day2: d2 }, bills, 2, num($("pay").value));
+    if (bad.length) { $("results").innerHTML = '<p class="bad-note">Check ' + esc(bad.join(", ")) + ': enter a number like 1,200 or 92.50. No plan is shown until it reads right.</p>'; return; }
+    var periods = P.plan({ frequency: $("freq").value, anchor: anchor, day1: Math.round(Number($("d1").value)) || 1, day2: d2 }, bills, 2, pay);
     $("results").innerHTML = periods.map(function (q, i) {
       var list = q.bills.length ? "<ul>" + q.bills.map(function (b) { return "<li><span>" + esc(b.name) + " &middot; due " + fmtDate(b.due) + "</span><span>" + money.format(b.amount) + "</span></li>"; }).join("") + "</ul>" : "<p class=\"dates\">No bills due in this period.</p>";
       var left = q.left === null ? "" : i === 0
