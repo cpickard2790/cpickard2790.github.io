@@ -19,6 +19,7 @@
 
 ## Free tools
 
+- [Your 2027 paydays](https://chadpickard.app/paydays.html): pick a payday to see every 2027 payday, the months with an extra paycheck (every other Friday from January 1: January, July, December; from January 8: April, October), which bills the next check covers and what is left per day. Runs in the browser; nothing is sent or saved.
 - [Bills by paycheck calculator](https://chadpickard.app/bills-by-paycheck-calculator.html): enter your pay schedule and bills to see which bills each paycheck covers and what's left. Runs in the browser; nothing is sent or saved.
 - [Feet and inches calculator](https://chadpickard.app/feet-inches-fractions-calculator.html): add, subtract, multiply and divide feet, inches and fractions exactly, down to 1/64 inch; the same math as Feet Inch Calculator: Jobsite. Runs in the browser.
 - [Debt snowball calculator](https://chadpickard.app/debt-snowball-calculator.html): up to 4 debts; debt-free date, interest and payoff order for snowball vs avalanche, with rollover. Runs in the browser.
