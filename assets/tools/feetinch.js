@@ -143,37 +143,70 @@
     return literal(p);
   }
   function literal(p) {
-    var first = number(p);
+    var start = p.i, first = number(p, false);
     if (first === null) throw new CalcError("syntax", p.atEnd() ? "number expected" : "unexpected " + p.peek());
-    if (p.consume("'")) {
-      var inches = ZERO;
-      if (p.peek() === "-" && (isDigit(p.peek(1)) || p.peek(1) === ".")) p.consume("-");
-      var save = p.i;
-      p.skipSpaces();
-      var c = p.peek(), n = null;
-      if (isDigit(c) || c === ".") n = number(p);
-      if (n !== null) { inches = n; p.consume("\""); } else { p.i = save; }
-      return Q(add(mul(first, R(12)), inches), 1);
-    }
-    if (p.consume("\"")) return Q(first, 1);
-    var save2 = p.i;
+    var end = p.i;
+    if (p.consume("'")) { refuseJoined(p, start, end); return feet(first, p); }
+    if (p.consume("\"")) { refuseJoined(p, start, end); return Q(first, 1); }
+    var save = p.i;
     p.skipSpaces(1);
     var word = p.letters();
     if (word !== "") {
       switch (word.toLowerCase()) {
-        case "ft": return Q(mul(first, R(12)), 1);
-        case "in": return Q(first, 1);
-        case "yd": return Q(mul(first, R(36)), 1);
+        case "ft": refuseJoined(p, start, end); return feet(first, p);
+        case "in": refuseJoined(p, start, end); return Q(first, 1);
+        case "yd": refuseJoined(p, start, end); return Q(mul(first, R(36)), 1);
         case "mm": return Q(mul(first, R(5, 127)), 1);
         case "cm": return Q(mul(first, R(50, 127)), 1);
         case "m": return Q(mul(first, R(5000, 127)), 1);
         default: throw new CalcError("syntax", "unknown unit " + word);
       }
     }
-    p.i = save2;
+    p.i = save;
     return Q(first, 0);
   }
-  function number(p) {
+  // Feet already read, with the inches that may follow: 5'3 1/2", 5'-3, 5 ft 3 in.
+  function feet(ft, p) {
+    var inches = ZERO;
+    if (p.peek() === "-" && (isDigit(p.peek(1)) || p.peek(1) === ".")) p.consume("-");
+    var save = p.i;
+    p.skipSpaces();
+    var c = p.peek(), n = isDigit(c) || c === "." ? number(p, true) : null;
+    if (n !== null) {
+      inches = n;
+      if (!p.consume("\"")) {
+        var end = p.i;
+        p.skipSpaces(1);
+        if (p.letters().toLowerCase() !== "in") p.i = end;
+      }
+    } else { p.i = save; }
+    return Q(add(mul(ft, R(12)), inches), 1);
+  }
+  // 117/8 for 11 7/8. Not 9/8, which no missing space explains.
+  function refuseJoined(p, start, end) {
+    var m = /^(\d+)\/(\d+)$/.exec(p.c.slice(start, end).join(""));
+    if (!m || BigInt(m[1]) < BigInt(m[2])) return;
+    var advice = split(m[1], BigInt(m[2]), false);
+    if (advice !== null) throw new CalcError("fraction", advice);
+  }
+  // Every way 117/8 could be a whole number and a fraction, or null when there is none.
+  function split(top, d, afterFeet) {
+    var found = [];
+    for (var i = 1; i < top.length; i++) {
+      var whole = BigInt(top.slice(0, i)), n = BigInt(top.slice(i));
+      if (top[i] === "0" || whole <= 0n || n >= d) continue;
+      found.push({ whole: whole, text: whole + " " + n + "/" + d });
+    }
+    // Next to feet, inches past 12 are the unlikely ones.
+    if (afterFeet && found.some(function (f) { return f.whole < 12n; })) found = found.filter(function (f) { return f.whole < 12n; });
+    return found.length === 0 ? null : "Did you mean " + found.map(function (f) { return f.text; }).join(" or ") + "? Put a space before the fraction.";
+  }
+  function rewrite(typed, whole, n, d) {
+    var sum = add(whole, R(n, d)), left = sum.n % sum.d;
+    return "Write " + typed + " as " + sum.n / sum.d + (left > 0n ? " " + left + "/" + sum.d : "") + ".";
+  }
+  // Reads 12, 12.5, 3/4, or a mixed number: 3 3/4 or 3-3/4.
+  function number(p, afterFeet) {
     var start = p.i, text = "";
     while (isDigit(p.peek()) || p.peek() === ".") { text += p.peek(); p.i++; }
     if (text === "") { p.i = start; return null; }
@@ -183,18 +216,23 @@
     if (isInteger && p.peek() === "/") {
       p.i++;
       var den = p.digits();
-      if (den !== null) return R(BigInt(text), BigInt(den));
-      throw new CalcError("syntax", "fraction needs a denominator");
+      if (den === null) throw new CalcError("syntax", "fraction needs a denominator");
+      var top = BigInt(text), d = BigInt(den);
+      if (afterFeet && top >= d && d > 0n) throw new CalcError("fraction", split(text, d, true) || rewrite(text + "/" + den, ZERO, top, d));
+      return R(top, d);
     }
-    if (isInteger && p.peek() === " ") {
+    var gap = p.peek();
+    if (isInteger && (gap === " " || gap === "-")) {
       var save = p.i;
       p.i++;
       var numText = p.digits();
       if (numText !== null && p.peek() === "/") {
         p.i++;
         var denText = p.digits();
-        if (denText !== null) return add(whole, R(BigInt(numText), BigInt(denText)));
-        throw new CalcError("syntax", "fraction needs a denominator");
+        if (denText === null) throw new CalcError("syntax", "fraction needs a denominator");
+        var fn = BigInt(numText), fd = BigInt(denText);
+        if (fn >= fd && fd > 0n) throw new CalcError("fraction", rewrite(text + gap + numText + "/" + denText, whole, fn, fd));
+        return add(whole, R(fn, fd));
       }
       p.i = save;
     }
