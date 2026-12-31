@@ -38,7 +38,7 @@
 Prices checked on December 12, 2026 from each app's US App Store listing or pricing page. Each page says when the subscription app is the better pick.
 
 - [All comparisons](https://chadpickard.app/compare.html): index of the pages below.
-- [Checkbook register app without a subscription](https://chadpickard.app/checkbook-app-without-subscription.html): what Checkbook – Account Tracker, Checkbook – Budget & Expenses, Balance My Checkbook, YNAB and Monarch cost over 3 years, and Pocket Register (free, Pro $9.99 once, no bank link, no ads).
+- [Checkbook register app without a subscription](https://chadpickard.app/checkbook-app-without-subscription.html): what Checkbook – Account Tracker, Checkbook – Budget & Expenses, Balance My Checkbook, YNAB and Monarch cost over 3 years, and Pocket Register (free, Pro $12.99 once, no bank link, no ads).
 - [Bill tracker without a subscription](https://chadpickard.app/bill-tracker-without-subscription.html): what Rocket Money, Chronicle, Bill Tracker Pro, Monarch and YNAB cost over 3 years, and Bills Due Tracker (free for 12 bills, Pro $12.99 once, no bank link).
 - [Debt payoff app without a subscription](https://chadpickard.app/debt-payoff-app-without-subscription.html): Debt Payoff Planner & Tracker, Debt Payoff Box and YNAB prices, and Payoff Planner (full plan free, Pro $7.99 once).
 - [Invoice app without a subscription](https://chadpickard.app/invoice-app-without-subscription.html): Invoice Simple, Invoice Maker, Invoice Fly and Joist prices, and Receipt Book (free for 5 customers with unlimited invoices, Pro $24.99 once).
@@ -50,7 +50,7 @@ Prices checked on December 12, 2026 from each app's US App Store listing or pric
 - [HoursTracker alternative](https://chadpickard.app/hourstracker-alternative.html): HoursTracker's free edition keeps 3 jobs and 21 days of entries; Work Hours Tracker keeps all hours free and imports HoursTracker CSV exports.
 - [Joist alternative for occasional jobs](https://chadpickard.app/joist-alternative.html): Joist Basics allows 5 documents a month on a monthly plan; Receipt Book has unlimited invoices and estimates, free for 5 customers, Pro $24.99 once.
 - [Debt Payoff Planner alternative](https://chadpickard.app/debt-payoff-planner-alternative.html): both have free plans; Payoff Planner plans from your paychecks and its Pro is $7.99 once instead of a subscription.
-- [Quicken alternative for a simple checkbook](https://chadpickard.app/quicken-alternative-checkbook.html): move a checking register from Quicken (QIF export on Windows, CSV or bank files on Mac) into Pocket Register; Pro $9.99 once instead of a yearly plan.
+- [Quicken alternative for a simple checkbook](https://chadpickard.app/quicken-alternative-checkbook.html): move a checking register from Quicken (QIF export on Windows, CSV or bank files on Mac) into Pocket Register; Pro $12.99 once instead of a yearly plan.
 - [Invoice2go alternative](https://chadpickard.app/invoice2go-alternative.html): Invoice2go needs a subscription and limits invoices per year (30 Starter, 100 Professional); Receipt Book has unlimited invoices, Pro $24.99 once.
 - [Paycheck planning without EveryDollar Premium](https://chadpickard.app/everydollar-alternative-paycheck-planning.html): EveryDollar's Paycheck Planning is a Premium feature; Bills Due Tracker's Paycheck Plan is free for 12 bills, Pro $12.99 once.
 
