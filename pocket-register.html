@@ -41,7 +41,7 @@
       { "@type": "Question", "name": "Can I keep track of the checks I write?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Pocket Register you type the check number in the Notes field, and the check stays in your register as pending until you mark it cleared. A cancelled check can be marked Void, which sets it to zero and keeps the check number in the register." } },
       { "@type": "Question", "name": "My old checkbook app stopped working. Can I move my data?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Usually, yes. Pocket Register imports CSV files from other apps and spreadsheets, QIF files from Quicken, Money and checkbook apps, and OFX/QFX bank downloads. You review every row before it's added, and likely duplicates are flagged." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually, yes. If your old app or spreadsheet can export a QIF or CSV file, Pocket Register can bring in its accounts and history. You compare each account's balance before anything is added, and you can undo the whole move. It also reads QFX, OFX and CSV files from your bank." } },
       { "@type": "Question", "name": "Does it work offline?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pocket Register works fully offline and your register is always stored on your device. A copy leaves it only if you turn on iCloud Sync (Pro), which uses your own private iCloud, or the web companion (Pro), which keeps a copy on its server so you can use it in a browser." } },
       { "@type": "Question", "name": "Where is my data stored, and how do I keep my own copy?",
@@ -171,7 +171,7 @@
   <li><strong>Contact:</strong> <a href="mailto:support@chadpickard.app">support@chadpickard.app</a></li>
 </ul>
 
-<p><em>Updated December 2026 for version 3.13.0.</em></p>
+<p><em>Updated January 2027 for version 3.17.0.</em></p>
 
 <h2>Quick facts</h2>
 <ul>
@@ -188,7 +188,7 @@
 <ul>
   <li><strong>A real register.</strong> Running balance, pending vs cleared, check numbers, voided checks, and reconciling against your bank statement, the way a paper checkbook works.</li>
   <li><strong>No bank connection.</strong> You enter your own transactions, so there's nothing to link and nothing to break when a bank changes its login.</li>
-  <li><strong>Easy to switch to.</strong> Bring your history from other checkbook apps, spreadsheets and banks: CSV, QIF (Quicken, Money and checkbook apps) and OFX/QFX bank downloads. Older history doesn't count toward the free limit.</li>
+  <li><strong>Easy to switch to.</strong> Bring your accounts and history from Quicken for Windows, Microsoft Money, GnuCash or YNAB, or from a QIF or CSV file. Compare every balance before anything is added, and undo the whole move if you change your mind. Older history doesn't count toward the free limit. <a href="quicken-alternative-checkbook.html">How to move from Quicken</a>.</li>
   <li><strong>Pay once, no ads.</strong> Pro is a single purchase, not a monthly fee, and the app has no ads.</li>
   <li><strong>Simple by default.</strong> The planning tools stay out of the way until you want them, so a plain register stays plain.</li>
 </ul>
@@ -199,17 +199,18 @@
   <li>Running balance per account or for all accounts, with pending and cleared kept apart.</li>
   <li>Reconcile: enter your statement's ending balance, check off what cleared, and finish when the difference is zero.</li>
   <li>Mark a cancelled check as Void: it goes to zero and the check number stays in the register.</li>
-  <li>Recurring transactions: daily, weekly, every 2 weeks, twice a month, monthly or yearly.</li>
+  <li>Bills &amp; Income: every bill, paycheck and debt that repeats, on one screen, by date or by type. Daily, weekly, every 2 weeks, twice a month, monthly or yearly.</li>
+  <li>Upcoming, at the top of the register: bills and paychecks still to come, with your balance after each one and the lowest point ahead.</li>
   <li>Plan tab (optional): a chart of your balance for the next 30 days with paydays and big payments marked, a warning if it gets low, upcoming bills grouped by week, and what's safe to spend before payday, built from your recurring transactions.</li>
   <li>Insights tab: spending by category with bars, compared with the same point last month, and monthly category budgets with progress bars.</li>
   <li>Receipts attached to entries: a photo, or a PDF or image from the Files app, opened full screen and shared from the transaction. Scan a receipt to fill in the store, total and date (Pro; 3 free scans to try it).</li>
   <li>Category suggestions as you type, Quick Fills for repeat entries, and adding an entry by typing or speaking it.</li>
   <li>Optional auto-decimal entry: type 1234 for $12.34.</li>
-  <li>Import CSV, QIF and OFX/QFX files, with likely duplicates flagged before anything is added.</li>
+  <li>Move in from another program with a QIF or CSV file, or add a QFX, OFX or CSV file from your bank. Likely duplicates are flagged before anything is added.</li>
   <li>CSV export, plus advanced CSV with profiles and Excel- and YNAB-friendly formats (Pro).</li>
   <li>Archive older cleared entries to keep the register short. Your balance stays the same.</li>
   <li>Face ID, Touch ID or passcode lock.</li>
-  <li>Enter it your way: put Payee above Amount, close the New Transaction screen after adding, and let the balance card shrink to one line as you scroll (each optional, in Settings).</li>
+  <li>Enter it your way: put Payee above Amount, close the New Transaction screen after adding, and let the balances shrink to one line as you scroll (each optional, in Settings).</li>
   <li>Send Feedback in Settings goes straight to the developer.</li>
   <li>Siri and Shortcuts: add a transaction, deposit or withdrawal, or show your balance.</li>
   <li>Bill reminders the day before a bill is due, and a warning before an account's projected balance drops below an amount you choose (Pro).</li>
@@ -232,7 +233,7 @@
 
 <details>
   <summary>Can I balance my checkbook against my bank statement?</summary>
-  <p>Yes, and it's free. Turn on Reconcile in Settings, then tap Reconcile under your balance. Enter the ending balance from your statement, check off the transactions that cleared, and tap Finish when the difference reaches zero.</p>
+  <p>Yes, and it's free. Choose one account, then tap Reconcile at the top of the register. Enter the ending balance from your statement, check off the transactions that cleared, and tap Finish when the difference reaches zero.</p>
 </details>
 
 <details>
@@ -242,7 +243,7 @@
 
 <details>
   <summary>My old checkbook app stopped working. Can I move my data?</summary>
-  <p>Usually, yes. If your old app, spreadsheet or bank can export a CSV, QIF or OFX/QFX file, Pocket Register can import it. Check numbers in the file go into the Notes field. You review every row before it's added, and likely duplicates are flagged. On the free version, only entries from the last 12 months count toward the 300-a-year limit, so older history comes in too. If a file won't import, email it to <a href="mailto:support@chadpickard.app">support@chadpickard.app</a> (remove anything private first) and I'll look at it.</p>
+  <p>Usually, yes. If your old app or spreadsheet can export a QIF or CSV file, go to Settings &rsaquo; Data &amp; Backup &rsaquo; Import &amp; Export &rsaquo; Move from Quicken or Another Program. You compare each account's balance before anything is added, see what was left out and why, and can undo the whole move. Check numbers go into the Notes field. For a QFX, OFX or CSV file from your bank, use Add a Bank File on the same screen. On the free version, only entries from the last 12 months count toward the 300-a-year limit, so older history comes in too. If a file won't import, email it to <a href="mailto:support@chadpickard.app">support@chadpickard.app</a> (remove anything private first) and I'll look at it.</p>
 </details>
 
 <details>
@@ -273,7 +274,7 @@
     <li><strong>In your own iCloud:</strong> only if you turn on iCloud Sync (Pro). Only you can see it. It's how a new iPhone gets your register back: sign in with the same Apple Account, install Pocket Register, tap Restore Purchases, and turn on iCloud Sync.</li>
     <li><strong>On the web companion's server:</strong> only if you sign in at pocketregister.app with Apple and turn on Sync to web (Pro). It keeps a copy of your accounts, transactions and receipt photos so you can use them in a browser, and it's backed up nightly. Sign Out in the app's Settings stops syncing, and pocketregister.app &rsaquo; Settings &rsaquo; Delete account removes that copy. Your device and iCloud copies stay as they are.</li>
   </ul>
-  <p>For a copy you hold yourself, use Settings &rsaquo; Data &amp; Backup &rsaquo; Export, Backup, &amp; Clear &rsaquo; Export CSV to Files, and open it in any spreadsheet. Details are in the <a href="privacy-policy.html#pocket-register">privacy policy</a>.</p>
+  <p>For a copy you hold yourself, use Settings &rsaquo; Data &amp; Backup &rsaquo; Import &amp; Export &rsaquo; Save a CSV to Files, and open it in any spreadsheet. Details are in the <a href="privacy-policy.html#pocket-register">privacy policy</a>.</p>
 </details>
 
 <details>

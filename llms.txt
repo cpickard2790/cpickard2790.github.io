@@ -5,7 +5,7 @@
 ## Apps
 
 - [Bills Due Tracker: Reminders](https://chadpickard.app/bills-due-tracker.html): bill reminders planned by paycheck, free-trial alerts, no bank link. No ads. Pro is a one-time purchase.
-- [Pocket Register: Checkbook](https://chadpickard.app/pocket-register.html): checkbook register with running balance, reconcile, recurring bills, CSV/QIF/OFX import, no bank link. iPhone, iPad and Mac. No ads. Pro is a one-time purchase.
+- [Pocket Register: Checkbook](https://chadpickard.app/pocket-register.html): checkbook register with running balance, reconcile, repeating bills shown ahead of time, move-in from Quicken for Windows, Microsoft Money, GnuCash and YNAB, CSV/QIF/OFX import, no bank link. iPhone, iPad and Mac. No ads. Pro is a one-time purchase.
 - [Camera to Files: Work Photos](https://chadpickard.app/camera-to-files.html): camera that saves photos, videos and scans straight into a chosen folder in Files, iCloud Drive, OneDrive or Google Drive, with automatic file names and before/after PDF job reports. No ads. Pro is a one-time purchase; Crew is an optional per-person subscription for teams, with a shared company folder.
 - [Payoff Planner: Get Debt Free](https://chadpickard.app/payoff-planner.html): debt snowball (or avalanche) plan by paycheck with a debt-free date, no bank link. No ads. Pro is a one-time purchase.
 - [DoseSteady: Medication Alarm](https://chadpickard.app/dosesteady.html): medication reminders and alarms that ring on Silent, refill countdowns and dose history, with family and pet profiles in Pro. Not medical advice. No ads. Pro is a one-time purchase.
@@ -50,7 +50,7 @@ Prices checked on December 12, 2026 from each app's US App Store listing or pric
 - [HoursTracker alternative](https://chadpickard.app/hourstracker-alternative.html): HoursTracker's free edition keeps 3 jobs and 21 days of entries; Work Hours Tracker keeps all hours free and imports HoursTracker CSV exports.
 - [Joist alternative for occasional jobs](https://chadpickard.app/joist-alternative.html): Joist Basics allows 5 documents a month on a monthly plan; Receipt Book has unlimited invoices and estimates, free for 5 customers, Pro $24.99 once.
 - [Debt Payoff Planner alternative](https://chadpickard.app/debt-payoff-planner-alternative.html): both have free plans; Payoff Planner plans from your paychecks and its Pro is $7.99 once instead of a subscription.
-- [Quicken alternative for a simple checkbook](https://chadpickard.app/quicken-alternative-checkbook.html): move a checking register from Quicken (QIF export on Windows, CSV or bank files on Mac) into Pocket Register; Pro $12.99 once instead of a yearly plan.
+- [Quicken alternative for a simple checkbook](https://chadpickard.app/quicken-alternative-checkbook.html): move accounts and history from Quicken for Windows (QIF) into Pocket Register and compare every balance before anything is added; CSV or bank files for Mac; Pro $12.99 once instead of a yearly plan.
 - [Invoice2go alternative](https://chadpickard.app/invoice2go-alternative.html): Invoice2go needs a subscription and limits invoices per year (30 Starter, 100 Professional); Receipt Book has unlimited invoices, Pro $24.99 once.
 - [Paycheck planning without EveryDollar Premium](https://chadpickard.app/everydollar-alternative-paycheck-planning.html): EveryDollar's Paycheck Planning is a Premium feature; Bills Due Tracker's Paycheck Plan is free for 12 bills, Pro $12.99 once.
 
