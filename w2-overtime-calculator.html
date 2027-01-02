@@ -158,7 +158,7 @@
 </nav>
 
   <div class="doc-head">
-    <a class="back" href="hours-and-pay.html">&larr; Work Hours Tracker</a>
+    <a class="back" href="hours-and-pay.html">&larr; Hours &amp; Pay</a>
     <h1>W-2 Overtime Checker</h1>
     <p>Starting with 2026, your W-2 shows qualified overtime in Box 12, code TT. Only that amount can be deducted, so it's worth a check before you file. Compare it with your last pay stub of the year, then estimate your deduction. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
   </div>
@@ -234,7 +234,7 @@
 
 <div class="results" id="dedResults" aria-live="polite"></div>
 
-<p class="tip"><strong>Check TT against every shift you worked.</strong> <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a> has this W-2 check too. Its quick check is free: enter your W-2 and your last pay stub's totals, or scan the stub (read on your iPhone, never saved or sent anywhere), and if TT looks short, the app writes the polite request for a corrected W-2 for you. Checking TT against every shift you logged, employer by employer, with the weeks behind it, is part of Pro, a one-time purchase. It also figures hospital 8/80 and fire and police overtime from your shifts.</p>
+<p class="tip"><strong>Check TT against every shift you worked.</strong> <a href="hours-and-pay.html">Overtime Tracker: Hours &amp; Pay</a> has this W-2 check too. Its quick check is free: enter your W-2 and your last pay stub's totals, or scan the stub (read on your iPhone, never saved or sent anywhere), and if TT looks short, the app writes the polite request for a corrected W-2 for you. Checking TT against every shift you logged, employer by employer, with the weeks behind it, is part of Pro, a one-time purchase. It also figures hospital 8/80 and fire and police overtime from your shifts.</p>
 
 <h2>What code TT is</h2>
 <p>Box 12, code TT is your qualified overtime: only the extra half of time-and-a-half that federal law requires. Your regular pay for those hours doesn't count, and neither do state daily overtime, double time beyond 1.5x, or union, contract or other extra premiums.</p>
@@ -268,7 +268,7 @@
   <li><strong>Counts:</strong> the extra half on overtime that federal law requires, usually every hour over 40 in a workweek.</li>
   <li><strong>Hospitals and residential care on the 8/80 system, and fire and police work periods:</strong> these are federal overtime rules too, so the overtime they require counts. Only that part counts: hours over 8 in a day or 80 in 14 days under 8/80, and hours over the work-period limit for fire and police. Overtime your employer pays beyond those limits doesn't count, so a firefighter can have a lot of overtime on the stub and little in TT.</li>
   <li><strong>Doesn't count:</strong> state daily overtime and double time beyond the federal amount (California and others), union or contract premiums, and overtime paid to exempt workers.</li>
-  <li><strong>Federal employees:</strong> this checker and Work Hours Tracker follow the Department of Labor's overtime rules; federal employees' agency payroll can figure overtime differently.</li>
+  <li><strong>Federal employees:</strong> this checker and Hours &amp; Pay follow the Department of Labor's overtime rules; federal employees' agency payroll can figure overtime differently.</li>
   <li><strong>Puerto Rico:</strong> pay there is usually reported on Form 499R-2/W-2PR. A bona fide resident whose overtime pay is all excluded from US income can't claim this deduction on a US return.</li>
 </ul>
 
@@ -305,8 +305,8 @@
   <p>No. Married couples must file jointly to claim the overtime or tips deduction; married filing separately can't claim either one. You also need a valid Social Security number.</p>
 </details>
 
-<!-- 1.2.0: "Work Hours Tracker 1.2.0's" math below -->
-<p class="muted"><em>Estimate, not tax advice. From 2026 on, only the amount your employer reports in Box 12, code TT of your W-2 can be deducted. The math here is the same as in the next Work Hours Tracker update (1.2.0), with the limits from the 2026 Schedule 1-A and IRS FS-2026-13, checked December 2026. Nothing you type leaves this page or is saved.</em></p>
+<!-- 1.2.0: "Hours &amp; Pay 1.2.0's" math below -->
+<p class="muted"><em>Estimate, not tax advice. From 2026 on, only the amount your employer reports in Box 12, code TT of your W-2 can be deducted. The math here is the same as in Hours &amp; Pay, with the limits from the 2026 Schedule 1-A and IRS FS-2026-13, checked December 2026. Nothing you type leaves this page or is saved.</em></p>
 
 <script src="assets/tools/w2tt.js"></script>
 <script>
@@ -355,8 +355,8 @@
           '<p>' + t.detail + '</p>';
         if (c.suggestCorrectionLetter) {
           html += '<div class="todo"><p><strong>What to do (2026 W-2s onward):</strong> ask your employer for a corrected W-2 (Form W-2c). Your own records, or a substitute W-2 (Form 4852), can\'t replace it. For 2025, W-2s don\'t have to show TT: figure it with your employer\'s separate statement or last pay stub and the Schedule 1-A instructions.</p>' +
-            // 1.2.0: the letter is in Work Hours Tracker 1.2.0's free quick check.
-            '<p><a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Work Hours Tracker</a> writes that request for you: a short, polite letter to payroll with your numbers, free in its quick check.</p></div>';
+            // 1.2.0: the letter is in Hours &amp; Pay 1.2.0's free quick check.
+            '<p><a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Hours &amp; Pay</a> writes that request for you: a short, polite letter to payroll with your numbers, free in its quick check.</p></div>';
         }
         html += '</div>';
       } else {
@@ -396,7 +396,7 @@
     if (tt !== null) html += card("Overtime deduction", W.overtimeDeduction(tt, m, status), "Box 12 TT, all W-2s");
     if (tp !== null) html += card("Tips deduction", W.tipsDeduction(tp, m, status), "Qualified tips");
     if (html) html += '<p class="dates">Estimate, not tax advice. A deduction lowers the income you pay tax on; it isn\'t money back. What it saves depends on your tax bracket.</p>' +
-      '<p class="locked">&#128274; Check your W-2 against every shift you logged: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Work Hours Tracker</a></p>';
+      '<p class="locked">&#128274; Check your W-2 against every shift you logged: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-w2&amp;mt=8">Hours &amp; Pay</a></p>';
     $("dedResults").innerHTML = html;
   }
 
@@ -438,7 +438,7 @@
         <ul>
           <li><a href="camera-to-files.html">Camera to Files</a></li>
           <li><a href="receipt-book.html">Receipt Book</a></li>
-          <li><a href="hours-and-pay.html">Work Hours Tracker</a></li>
+          <li><a href="hours-and-pay.html">Hours &amp; Pay</a></li>
           <li><a href="flaghour.html">FlagHour</a></li>
           <li><a href="feet-inch-calculator.html">Feet Inch Calculator</a></li>
           <li><a href="./#cranklog">CrankLog</a></li>

@@ -133,7 +133,7 @@
 </nav>
 
   <div class="doc-head">
-    <a class="back" href="hours-and-pay.html">&larr; Work Hours Tracker</a>
+    <a class="back" href="hours-and-pay.html">&larr; Hours &amp; Pay</a>
     <h1>Overtime Calculator</h1>
     <p>Enter your hours for one workweek and see your regular, overtime and double time hours and your gross pay, with the real rules for your state. Free, no sign-up. Nothing you type leaves this page or is saved.</p>
   </div>
@@ -152,7 +152,7 @@
 
 <div class="results" id="results" aria-live="polite"></div>
 
-<p class="tip"><strong>Track every shift without the math.</strong> <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a> clocks you in with one tap, applies these overtime rules for you every week, and shows your pay period total and payday on one screen. Free to download, with every overtime rule; checking your pay stub against your hours on payday is part of Pro, a one-time purchase.</p>
+<p class="tip"><strong>Track every shift without the math.</strong> <a href="hours-and-pay.html">Overtime Tracker: Hours &amp; Pay</a> clocks you in with one tap, applies these overtime rules for you every week, and shows your pay period total and payday on one screen. Free to download, with every overtime rule; your first check of a pay stub against your hours is free, and checking every payday is part of Pro, a one-time purchase.</p>
 
 <h2>How overtime works</h2>
 <ul>
@@ -160,9 +160,9 @@
   <li><strong>Daily overtime:</strong> some places also pay overtime by the day. Daily overtime is worked out first, and the weekly limit then counts only your regular hours, so no hour is paid as overtime twice.</li>
   <li><strong>Gross pay</strong> here is every hour at your rate, plus the extra half for each overtime hour and the extra whole for each double time hour. Taxes and deductions aren't taken out.</li>
   <li>This calculator uses one hourly rate for the week. With two rates at one job, bonuses or shift differentials, overtime is based on a blended "regular rate"; the app works that out for you.</li>
-  <li>Overtime rules here match the ones built into Work Hours Tracker, checked against state labor department pages in December 2026. They're estimates to help you check your pay, not legal or payroll advice. Some jobs are exempt from overtime, and union contracts can pay more.</li>
+  <li>Overtime rules here match the ones built into Hours &amp; Pay, checked against state labor department pages in December 2026. They're estimates to help you check your pay, not legal or payroll advice. Some jobs are exempt from overtime, and union contracts can pay more.</li>
 </ul>
-<p>The app also has the hospital 8/80 system, firefighter, EMS and police work periods, Mexico's rules, and your own custom rules. Read more: <a href="hours-and-pay.html">Work Hours Tracker: Pay &amp; OT</a>.</p>
+<p>The app also has the hospital 8/80 system, firefighter, EMS and police work periods, Mexico's rules, and your own custom rules. Read more: <a href="hours-and-pay.html">Overtime Tracker: Hours &amp; Pay</a>.</p>
 <p>Checking your W-2? The free <a href="w2-overtime-calculator.html">W-2 overtime checker</a> compares Box 12, code TT with your last pay stub and estimates your no tax on overtime deduction.</p>
 
 <script src="assets/tools/overtime.js"></script>
@@ -228,7 +228,7 @@
       (rate ? '<ul>' + lines + '</ul>' : '') +
       (otDays.length ? '<p class="dates">Overtime falls on: ' + otDays.map(function (x) { return x.n + ' (' + [x.d.overtime ? hrs(x.d.overtime) + ' OT' : '', x.d.double ? hrs(x.d.double) + ' double' : ''].filter(Boolean).join(', ') + ')'; }).join(', ') + '.</p>' : '') +
       '</div>' +
-      '<p class="locked">&#128274; Clock in with one tap, track every week, and check your paycheck on payday: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-overtime&amp;mt=8">Work Hours Tracker</a></p>';
+      '<p class="locked">&#128274; Clock in with one tap, track every week, and check your paycheck on payday: <a href="https://apps.apple.com/app/id6845199833?pt=128038552&amp;ct=site-tool-overtime&amp;mt=8">Hours &amp; Pay</a></p>';
   }
   $("tool").addEventListener("input", render); $("tool").addEventListener("change", render);
   render();
@@ -266,7 +266,7 @@
         <ul>
           <li><a href="camera-to-files.html">Camera to Files</a></li>
           <li><a href="receipt-book.html">Receipt Book</a></li>
-          <li><a href="hours-and-pay.html">Work Hours Tracker</a></li>
+          <li><a href="hours-and-pay.html">Hours &amp; Pay</a></li>
           <li><a href="flaghour.html">FlagHour</a></li>
           <li><a href="feet-inch-calculator.html">Feet Inch Calculator</a></li>
           <li><a href="./#cranklog">CrankLog</a></li>
