@@ -16,6 +16,7 @@
 - [Work Hours Tracker: Pay & OT](https://chadpickard.app/hours-and-pay.html) (Hours & Pay): time card and hours tracker for hourly workers: clock in and out, overtime with real state rules (California daily overtime, hospital 8/80, fire and police, Canada, Mexico), pay periods, and a paycheck check against your pay stub (Pro). English and Spanish. No ads. Pro is a one-time purchase.
 - [Receipt Book & Invoice Maker](https://chadpickard.app/receipt-book.html): invoice and estimate maker for small trades (handymen, cleaners, lawn care); text a PDF invoice, see who still owes you, overdue first, with payment links and QR codes. Free for 5 customers, Pro is a one-time purchase. No account, no subscription.
 - [SkyProof: Weather Models](https://chadpickard.app/best-hour-weather.html) (formerly Best Hour Weather): three forecasts side by side (NWS, the European model, Apple Weather), checked daily against the nearest weather station to show which is most accurate where you live. Free, no ads; Pro is a subscription.
+- [Hollow Lantern: AI Text RPG](https://chadpickard.app/#hollow-lantern): offline folk-horror text adventure for one player in six chapters; tap a choice or type what you try, and a Game Master on the iPhone (Apple's on-device AI) reads it and rolls the dice. Chapter 1 free; one purchase unlocks the rest. No ads, no account.
 
 ## Free tools
 
