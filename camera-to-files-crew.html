@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6757438740, affiliate-data=pt=128038552&amp;ct=site-crew">
+  <title>Crew: Job Photos From Your Whole Team in One Folder · Chad Pickard</title>
+  <meta name="description" content="Crew is Camera to Files for small teams on iPhone. Every worker&#x27;s job photos save into one company folder in your own iCloud Drive, personal OneDrive or Google Drive. $4.99 a month or $49.99 a year per person in the US, with a 2-week free trial. Work out the cost for your crew.">
+  <meta name="theme-color" content="#050a18">
+  <link rel="canonical" href="https://chadpickard.app/camera-to-files-crew.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261219cb">
+  <style>
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); justify-content: center; gap: 28px clamp(24px, 5vw, 56px); margin: 28px 0; }
+    .prose .shots figure { margin: 0; }
+    .prose .shots img { border-radius: 13% / 6.7%; }
+    #cost-tool { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #cost-tool fieldset, #cost-tool .full { grid-column: 1 / -1; }
+    #cost-tool > label { align-content: end; }
+    #cost-tool fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin: 0; padding: 0; border: 0; }
+    #cost-tool legend { padding: 0; margin-bottom: 4px; font-size: .95rem; font-weight: 600; }
+    #cost-tool fieldset label { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 400; }
+    #cost-tool input[type="text"].bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg); }
+    #cost-results > p { margin: 0; }
+    #cost-results .cost-row { margin-top: 16px; }
+    #cost-results .sum { margin: 18px 0 0; font-weight: 680; }
+    @media (max-width: 600px) {
+      .shots { grid-template-columns: minmax(0, 260px); }
+      #cost-tool { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Camera to Files: Work Photos",
+  "operatingSystem": "iOS 18.5 or later (made for iPhone; also runs on iPad)",
+  "applicationCategory": "BusinessApplication",
+  "url": "https://chadpickard.app/camera-to-files-crew.html",
+  "downloadUrl": "https://apps.apple.com/app/id6757438740",
+  "image": "https://chadpickard.app/assets/icons/camera-to-files.png",
+  "description": "Crew is an optional subscription in Camera to Files for teams of up to 100 people, boss included. Everyone gets all of Pro, and every worker's photos save into one company folder in iCloud Drive, personal OneDrive or Google Drive. iPhone and iPad only.",
+  "author": {
+    "@type": "Person",
+    "name": "Chad Pickard",
+    "url": "https://chadpickard.app/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Camera to Files download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Crew, monthly",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "description": "Per person per month in the US, boss included, after a 2-week free trial for new subscribers.",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "4.99",
+        "priceCurrency": "USD",
+        "unitText": "person per month"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Crew, yearly",
+      "price": "49.99",
+      "priceCurrency": "USD",
+      "description": "Per person per year in the US, boss included, after a 2-week free trial for new subscribers.",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "49.99",
+        "priceCurrency": "USD",
+        "unitText": "person per year"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Crew cost for 5 people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the US, 5 people cost $24.95 a month or $249.95 a year, and the boss counts as one of the 5. You pay for each spot you choose, even empty ones. New subscribers get 2 weeks free first. Prices in other countries vary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my workers have to pay or make an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The boss pays for everyone, inside the app, with the boss's own Apple Account. Workers don't need a Camera to Files account. Each worker needs an Apple Account in the same country or region as the boss, plus a Microsoft or Google account if your company folder is in OneDrive or Google Drive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Crew work on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Crew works on iPhone and iPad only. If some of your crew carry Android phones, they can't join."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see the photos on a computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no Camera to Files website or web dashboard. The photos are normal files in your own iCloud Drive, OneDrive or Google Drive, so you can open them on a computer the same way you open your other files there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with a work or school OneDrive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for Crew yet. Crew company folders work with personal OneDrive, iCloud Drive and Google Drive. A work Google account may need approval from your company's IT team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the app track where my workers are?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Location is only added to a photo if location stamps or GPS are turned on in the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if there's no signal on the job site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The camera still works. Each photo is saved on the phone first. For a OneDrive or Google Drive folder, the upload waits and keeps retrying until it's done."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the photos my crew takes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In iCloud Drive or OneDrive, what your crew saves in your shared folder is stored in your account. In a normal Google Drive folder (My Drive), each worker owns the photos they upload and can delete them. In a Google Workspace shared drive, your company owns them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I do when someone leaves?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do two things. Take them off Crew, and stop sharing the folder with them in your drive, because leaving Crew doesn't remove their access to the folder. If you won't fill the spot, lower the number of people in iPhone Settings › your name › Subscriptions › Crew. The bill drops at the next renewal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I cancel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your files stay in your own drive, and nothing is deleted. Everyone can still view and export their jobs and punch lists. Sending jobs, crew updates and the Pro extras that came with Crew stop. Anyone who bought Pro themselves keeps it. To avoid the next charge, cancel at least 24 hours before the trial or the current period ends."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chadpickard.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Apps",
+      "item": "https://chadpickard.app/apps.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Camera to Files",
+      "item": "https://chadpickard.app/camera-to-files.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Crew",
+      "item": "https://chadpickard.app/camera-to-files-crew.html"
+    }
+  ]
+}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chad Pickard">
+  <meta property="og:title" content="Crew: Job Photos From Your Whole Team in One Folder · Chad Pickard">
+  <meta property="og:description" content="Crew is Camera to Files for small teams on iPhone. Every worker&#x27;s job photos save into one company folder in your own iCloud Drive, personal OneDrive or Google Drive. $4.99 a month or $49.99 a year per person in the US, with a 2-week free trial. Work out the cost for your crew.">
+  <meta property="og:url" content="https://chadpickard.app/camera-to-files-crew.html">
+  <meta property="og:image" content="https://chadpickard.app/assets/icons/camera-to-files.png">
+  <meta property="og:image:alt" content="Camera to Files icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Crew: Job Photos From Your Whole Team in One Folder · Chad Pickard">
+  <meta name="twitter:description" content="Crew is Camera to Files for small teams on iPhone. Every worker&#x27;s job photos save into one company folder in your own iCloud Drive, personal OneDrive or Google Drive. $4.99 a month or $49.99 a year per person in the US, with a 2-week free trial. Work out the cost for your crew.">
+  <meta name="twitter:image" content="https://chadpickard.app/assets/icons/camera-to-files.png">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span>Chad Pickard</span>
+    </a>
+
+    <!-- Set aria-current on the matching data-nav link in both menus. -->
+    <nav class="nav desktop-nav" aria-label="Main">
+      <a href="apps.html" data-nav="apps" aria-current="true">Apps</a>
+      <a href="tools.html" data-nav="tools">Free tools</a>
+      <a href="guides.html" data-nav="guides">Guides</a>
+      <a href="compare.html" data-nav="compare">Compare</a>
+      <a href="./#support" data-nav="support">Support</a>
+    </nav>
+
+    <details class="menu">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        Menu
+      </summary>
+
+      <nav class="nav" aria-label="Mobile">
+        <a href="apps.html" data-nav="apps" aria-current="true">Apps</a>
+        <a href="tools.html" data-nav="tools">Free tools</a>
+        <a href="guides.html" data-nav="guides">Guides</a>
+        <a href="compare.html" data-nav="compare">Compare</a>
+        <a href="./#support" data-nav="support">Support</a>
+        <a href="./#contact">Contact Chad</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap doc" id="main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="./">Home</a></li>
+    <li><a href="apps.html">Apps</a></li>
+    <li><a href="camera-to-files.html">Camera to Files</a></li>
+    <li aria-current="page">Crew</li>
+  </ol>
+</nav>
+
+  <header class="app-hero">
+    <img class="app-hero-icon" src="assets/icons/camera-to-files.png" width="120" height="120" alt="" fetchpriority="high">
+    <div class="app-hero-body">
+      <p class="eyebrow">Camera to Files Crew</p>
+      <h1>Your whole crew's job photos, in one folder</h1>
+      <p class="app-hero-tagline">Your workers take the photos on their iPhones. The photos save into your company folder, in your own drive. No more chasing pictures by text.</p>
+      <div class="app-hero-ctas">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6757438740?pt=128038552&amp;ct=site-crew&amp;mt=8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download on the App Store
+        </a>
+        <a class="btn btn-ghost" href="#cost">Work out your cost</a>
+      </div>
+      <p class="app-hero-price">$4.99 a month per person in the US · 2 weeks free for new subscribers</p>
+      <ul class="app-hero-chips" aria-label="At a glance">
+        <li>iPhone and iPad only</li>
+        <li>No ads</li>
+        <li>No worker tracking</li>
+      </ul>
+    </div>
+  </header>
+  <div class="prose">
+
+<p><strong>Crew</strong> is the team plan in <a href="camera-to-files.html">Camera to Files</a>, an iPhone camera that saves work photos straight into a folder instead of the camera roll. It's made for a boss with a small crew who wants every job photo in one place, with clear file names, without setting up an office system.</p>
+
+<ul>
+  <li><a href="https://apps.apple.com/app/id6757438740?pt=128038552&amp;ct=site-crew&amp;mt=8">Get Camera to Files on the App Store</a></li>
+  <li><a href="#cost">What Crew costs for your team</a></li>
+  <li><a href="#not-for">Who Crew isn't for</a></li>
+  <li><a href="privacy-policy.html#shot2file">Privacy policy</a></li>
+</ul>
+
+<p><em>Updated January 2027. Crew needs Camera to Files 2.10.0 or later.</em></p>
+
+<h2>Quick facts</h2>
+<ul>
+  <li><strong>Price:</strong> $4.99 a month or $49.99 a year per person in the US, boss included. Prices in other countries vary.</li>
+  <li><strong>Free trial:</strong> 2 weeks for new subscribers, every spot included. The app reminds you 4 days before it ends if you allow notifications.</li>
+  <li><strong>Team size:</strong> up to 100 people, boss included.</li>
+  <li><strong>Works on:</strong> iPhone with iOS 18.5 or later. It also runs on iPad. Everyone on the crew needs one; there's no Android app.</li>
+  <li><strong>Photos go to:</strong> your own iCloud Drive, personal OneDrive or Google Drive. We run no server and never see them.</li>
+  <li><strong>Everyone gets:</strong> all of Camera to Files Pro.</li>
+</ul>
+
+<h2>What the boss gets</h2>
+<ul>
+  <li><strong>One company folder.</strong> Every worker's photos land in it, with a short worker tag at the end of each file name, so you can tell who took what.</li>
+  <li><strong>Jobs set up once.</strong> Send a job by AirDrop, Messages or Mail. It carries the folder, the file names, the photo stamp and the punch list.</li>
+  <li><strong>Punch lists that come back done.</strong> Workers mark items fixed, add photos and send their updates to you. Changes that clash with yours wait under Needs Your Review until you decide.</li>
+  <li><strong>One bill.</strong> You pay in the app with your own Apple Account. Apple sends the invitations.</li>
+</ul>
+
+<h2>What each worker gets</h2>
+<ul>
+  <li><strong>A camera that already knows where to save.</strong> They open the job you sent, join the folder once and take photos.</li>
+  <li><strong>All of Pro, paid by you.</strong> The full photo stamp with GPS, address and job name, punch lists, damage walkarounds, reports with your logo, scans and longer video.</li>
+  <li><strong>A clean camera roll.</strong> Work photos stay out of their personal pictures.</li>
+  <li><strong>No account with us and no tracking.</strong> Crew doesn't track where your workers go. Location is only added to a photo if stamps or GPS are turned on.</li>
+</ul>
+
+<div class="shots">
+  <figure><img src="assets/crew/send-my-updates.webp" width="640" height="1236" alt="Send My Updates screen on a worker&#x27;s iPhone: Alice is sending Dana an update for Riverside Lofts, Unit 4B, with 3 items marked fixed, 3 photos, 2 notes and 1 new item." loading="lazy" decoding="async"><figcaption>Worker: send what you fixed, with photos.</figcaption></figure>
+  <figure><img src="assets/crew/crew-update-summary.webp" width="640" height="1236" alt="Crew Update screen on the boss&#x27;s iPhone: an update from Alice for Riverside Lofts, Unit 4B, with 8 changes applied and 6 that need review." loading="lazy" decoding="async"><figcaption>Boss: see what changed and check anything that clashes.</figcaption></figure>
+</div>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>Start Crew.</strong> In Camera to Files, open Settings › Crew, choose how many people (count yourself) and start the free trial.</li>
+  <li><strong>Invite your people.</strong> Apple's invite screen opens right after. Each worker accepts with their own Apple Account. To invite people later, go to iPhone Settings › your name › Subscriptions › Crew, or tap Invite People in the app on iOS 27.3 or later.</li>
+  <li><strong>Share one folder.</strong> Pick your company folder in iCloud Drive, personal OneDrive or Google Drive and share it with your crew in that service, letting them add files. This is separate from the Crew invitation, and each worker needs both. They join the folder once in the app.</li>
+  <li><strong>Send a job.</strong> Workers open it, take photos and send their punch list updates back to you.</li>
+</ol>
+
+<div class="shots">
+  <figure><img src="assets/crew/company-folder.webp" width="640" height="1236" alt="Company Folder screen: photos save to the shared Google Drive folder Maple Kitchen, and the worker&#x27;s tag UHZ goes at the end of each file name." loading="lazy" decoding="async"><figcaption>The company folder, with a tag for each worker.</figcaption></figure>
+  <figure><img src="assets/crew/job-setup.webp" width="640" height="1236" alt="Job Setup screen for Riverside Lofts 4B from Dana, with a note about Friday&#x27;s walk-through, the shared OneDrive folder and the file names, and an Import Job button." loading="lazy" decoding="async"><figcaption>A job from the boss, ready to import.</figcaption></figure>
+</div>
+
+<p>Updates travel as small files that you and your workers send each other. They aren't live, so you see a worker's punch list changes when they send them and you open the file.</p>
+
+<h2 id="cost">What Crew costs for your team</h2>
+<p>Crew is billed per person, and the boss counts as one. You pay for each spot you choose, even empty ones. US prices:</p>
+
+<table class="cmp">
+  <thead><tr><th>Team, boss included</th><th>Paid monthly</th><th>Paid yearly</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">3 people</th><td data-label="Monthly">$14.97 a month</td><td data-label="Yearly">$149.97 a year</td></tr>
+    <tr><th scope="row">5 people</th><td data-label="Monthly">$24.95 a month</td><td data-label="Yearly">$249.95 a year</td></tr>
+    <tr><th scope="row">10 people</th><td data-label="Monthly">$49.90 a month</td><td data-label="Yearly">$499.90 a year</td></tr>
+    <tr><th scope="row">15 people</th><td data-label="Monthly">$74.85 a month</td><td data-label="Yearly">$749.85 a year</td></tr>
+  </tbody>
+</table>
+
+<h3>Crew cost calculator</h3>
+<form class="tool" id="cost-tool" onsubmit="return false" autocomplete="off">
+  <label for="people">How many people, you included
+    <input type="text" id="people" inputmode="numeric" value="5" aria-describedby="cost-results"></label>
+  <label for="bill">Your current app's monthly bill, whole team ($)
+    <input type="text" id="bill" inputmode="decimal" placeholder="Optional" aria-describedby="cost-results"></label>
+  <fieldset>
+    <legend>Pay for Crew</legend>
+    <label><input type="radio" name="plan" value="monthly" checked> Monthly</label>
+    <label><input type="radio" name="plan" value="yearly"> Yearly</label>
+  </fieldset>
+</form>
+<div class="results" id="cost-results" aria-live="polite"></div>
+<noscript><p>The calculator needs JavaScript. Without it: multiply your number of people by $4.99 a month or $49.99 a year.</p></noscript>
+<p class="cost-note">US prices, before any tax and after the free trial. Nothing you type is sent or saved. Price is only part of it: another app may do things Crew doesn't, such as Android or a web dashboard.</p>
+
+<h2 id="not-for">Who Crew isn't for</h2>
+<ul>
+  <li><strong>Crews with Android phones.</strong> Crew works on iPhone and iPad only.</li>
+  <li><strong>Offices that need a web dashboard.</strong> There isn't one. You open the photos in your own drive.</li>
+  <li><strong>Teams that need live updates.</strong> Punch list changes travel by file, not live.</li>
+  <li><strong>Companies on a work or school OneDrive.</strong> Crew doesn't support it for the company folder yet. Personal OneDrive, iCloud Drive and Google Drive work.</li>
+  <li><strong>Teams in more than one country.</strong> Everyone needs an Apple Account in the same country or region.</li>
+  <li><strong>Anyone who can't let workers delete photos in Google Drive.</strong> In a normal Google Drive folder, each worker owns the photos they upload and can delete them.</li>
+  <li><strong>Just you.</strong> You don't need Crew. <a href="camera-to-files.html">Camera to Files</a> is free to start, and Pro is $9.99 once in the US.</li>
+</ul>
+
+<h2>Questions</h2>
+
+<details>
+  <summary>How much does Crew cost for 5 people?</summary>
+  <p>In the US, 5 people cost $24.95 a month or $249.95 a year, and the boss counts as one of the 5. You pay for each spot you choose, even empty ones. New subscribers get 2 weeks free first. Prices in other countries vary.</p>
+</details>
+
+<details>
+  <summary>Do my workers have to pay or make an account?</summary>
+  <p>No. The boss pays for everyone, inside the app, with the boss's own Apple Account. Workers don't need a Camera to Files account. Each worker needs an Apple Account in the same country or region as the boss, plus a Microsoft or Google account if your company folder is in OneDrive or Google Drive.</p>
+</details>
+
+<details>
+  <summary>Does Crew work on Android?</summary>
+  <p>No. Crew works on iPhone and iPad only. If some of your crew carry Android phones, they can't join.</p>
+</details>
+
+<details>
+  <summary>Can I see the photos on a computer?</summary>
+  <p>There's no Camera to Files website or web dashboard. The photos are normal files in your own iCloud Drive, OneDrive or Google Drive, so you can open them on a computer the same way you open your other files there.</p>
+</details>
+
+<details>
+  <summary>Does it work with a work or school OneDrive?</summary>
+  <p>Not for Crew yet. Crew company folders work with personal OneDrive, iCloud Drive and Google Drive. A work Google account may need approval from your company's IT team.</p>
+</details>
+
+<details>
+  <summary>Does the app track where my workers are?</summary>
+  <p>No. Location is only added to a photo if location stamps or GPS are turned on in the app.</p>
+</details>
+
+<details>
+  <summary>What if there's no signal on the job site?</summary>
+  <p>The camera still works. Each photo is saved on the phone first. For a OneDrive or Google Drive folder, the upload waits and keeps retrying until it's done.</p>
+</details>
+
+<details>
+  <summary>Who owns the photos my crew takes?</summary>
+  <p>In iCloud Drive or OneDrive, what your crew saves in your shared folder is stored in your account. In a normal Google Drive folder (My Drive), each worker owns the photos they upload and can delete them. In a Google Workspace shared drive, your company owns them.</p>
+</details>
+
+<details>
+  <summary>What do I do when someone leaves?</summary>
+  <p>Do two things. Take them off Crew, and stop sharing the folder with them in your drive, because leaving Crew doesn't remove their access to the folder. If you won't fill the spot, lower the number of people in iPhone Settings › your name › Subscriptions › Crew. The bill drops at the next renewal.</p>
+</details>
+
+<details>
+  <summary>What happens if I cancel?</summary>
+  <p>Your files stay in your own drive, and nothing is deleted. Everyone can still view and export their jobs and punch lists. Sending jobs, crew updates and the Pro extras that came with Crew stop. Anyone who bought Pro themselves keeps it. To avoid the next charge, cancel at least 24 hours before the trial or the current period ends.</p>
+</details>
+
+<p class="tip"><strong>Have a question before you start?</strong> Email <a href="mailto:support@chadpickard.app">support@chadpickard.app</a>. I'm Chad Pickard, the developer, and every email gets a reply.</p>
+
+<script src="assets/tools/amount.js"></script>
+<script src="assets/tools/crew-cost.js"></script>
+<script>
+(function () {
+  var C = window.CrewCost, A = window.Amount, $ = function (id) { return document.getElementById(id); };
+  var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  function money(cents) { return usd.format(cents / 100); }
+  function row(name, small, cents, most, ours) {
+    return '<div class="cost-row' + (ours ? ' ours' : '') + '"><span class="who">' + name + '<small>' + small + '</small></span>' +
+      '<span class="bar" aria-hidden="true"><span style="width:' + (most ? Math.round(cents / most * 1000) / 10 : 0) + '%"></span></span>' +
+      '<span class="amt">' + money(cents) + '</span></div>';
+  }
+  function mark(el, bad) {
+    el.classList.toggle("bad", bad);
+    if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  }
+  function render() {
+    var people = A.parse($("people").value), plan = document.querySelector('input[name="plan"]:checked').value;
+    var bill = A.parse($("bill").value), state = C.check(people), billBad = bill !== null && isNaN(bill), out = "";
+    mark($("people"), state !== "ok" && state !== "blank");
+    mark($("bill"), billBad);
+    if (state === "blank") out = '<p>Enter how many people are on your crew, from 1 to 100.</p>';
+    else if (state !== "ok") out = '<p class="bad-note">Check the number of people: Crew is for 1 to 100 people, as a whole number, you included.</p>';
+    if (billBad) out += '<p class="bad-note">Check your current bill: enter an amount like 149 or 149.50. It isn\'t compared until it reads right.</p>';
+    if (state === "ok") {
+      var c = C.crew(people, plan), yearly = plan === "yearly", who = people === 1 ? "1 person" : people + " people";
+      out += '<div class="period"><h3><span>Crew for ' + who + '</span><span>' + money(c.billed) + (yearly ? ' a year' : ' a month') + '</span></h3>' +
+        '<p class="dates">' + who + ' &times; ' + money(c.each) + ', you included.</p><ul>' +
+        (yearly ? '<li><span>About, per month</span><span>' + money(c.perMonth) + '</span></li><li><span>Saved against paying monthly</span><span>' + money(c.yearlySaves) + '</span></li>'
+                : '<li><span>12 monthly payments</span><span>' + money(c.perYear) + '</span></li>') + '</ul>';
+      var x = bill === null || billBad ? null : C.compare(people, plan, bill);
+      if (x) {
+        var most = Math.max(x.crewYear, x.otherYear), d = x.difference;
+        out += row("Crew", "one year", x.crewYear, most, true) + row("Your current app", "one year at " + usd.format(bill) + " a month", x.otherYear, most, false) +
+          '<p class="sum">' + (d > 0 ? 'Crew would cost ' + money(d) + ' less over a year.' : d < 0 ? 'Crew would cost ' + money(-d) + ' more over a year.' : 'Both cost the same over a year.') + '</p>';
+      }
+      if (people === 1) out += '<p class="cost-note">Working alone? Pro is $9.99 once in the US and covers one person.</p>';
+      out += '</div>';
+    }
+    $("cost-results").innerHTML = out;
+  }
+  $("cost-tool").addEventListener("input", render);
+  $("cost-tool").addEventListener("change", render);
+  render();
+})();
+</script>
+
+  </div>
+
+<section class="contact app-cta" aria-labelledby="get-app">
+  <h2 id="get-app">Try Crew on your next job</h2>
+  <p>2 weeks free for new subscribers, then billed per person until you cancel. Cancel at least 24 hours before the trial ends and you pay nothing.</p>
+  <a class="btn btn-primary" href="https://apps.apple.com/app/id6757438740?pt=128038552&amp;ct=site-crew&amp;mt=8">Download on the App Store</a>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-intro">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" width="36" height="36" alt="">
+        <span>Chad Pickard</span>
+      </a>
+      <p>Independent iPhone apps for your money, work and everyday life.</p>
+    </div>
+
+    <nav class="footer-grid" aria-label="Site directory">
+      <div>
+        <h2>Money &amp; planning</h2>
+        <ul>
+          <li><a href="bills-due-tracker.html">Bills Due Tracker</a></li>
+          <li><a href="pocket-register.html">Pocket Register</a></li>
+          <li><a href="payoff-planner.html">Payoff Planner</a></li>
+          <li><a class="footer-hub" href="apps.html">All iPhone apps</a></li>
+          <li><a class="footer-hub" href="compare.html">Compare apps</a></li>
+          <li><a class="footer-hub" href="guides.html">How-to guides</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Work &amp; trades</h2>
+        <ul>
+          <li><a href="camera-to-files.html">Camera to Files</a></li>
+          <li><a href="receipt-book.html">Receipt Book</a></li>
+          <li><a href="hours-and-pay.html">Hours &amp; Pay</a></li>
+          <li><a href="flaghour.html">FlagHour</a></li>
+          <li><a href="feet-inch-calculator.html">Feet Inch Calculator</a></li>
+          <li><a href="./#cranklog">CrankLog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Free calculators</h2>
+        <ul>
+          <li><a href="bills-by-paycheck-calculator.html">Bills by paycheck</a></li>
+          <li><a href="debt-snowball-calculator.html">Debt snowball</a></li>
+          <li><a href="overtime-calculator.html">Overtime pay</a></li>
+          <li><a href="w2-overtime-calculator.html">W-2 overtime checker</a></li>
+          <li><a href="flat-rate-paycheck-checker.html">Flat rate paycheck</a></li>
+          <li><a href="feet-inches-fractions-calculator.html">Feet and inches</a></li>
+          <li><a class="footer-hub" href="tools.html">All free tools</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Home, health &amp; play</h2>
+        <ul>
+          <li><a href="home-proof-inventory.html">Home Proof Inventory</a></li>
+          <li><a href="dosesteady.html">DoseSteady</a></li>
+          <li><a href="best-hour-weather.html">SkyProof</a></li>
+          <li><a href="./#perch">Going Strong</a></li>
+          <li><a href="./#cryptograms">Cryptograms</a></li>
+          <li><a href="./#hollow-lantern">Hollow Lantern</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Support &amp; legal</h2>
+        <ul>
+          <li><a href="./#support">App help and FAQs</a></li>
+          <li><a href="support-pocket-register.html">Pocket Register help</a></li>
+          <li><a href="./#contact">Contact the developer</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <p class="fine">
+      © <span id="year">2026</span> Chad Pickard.
+      App Store is a service mark of Apple Inc.
+    </p>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20261219" defer></script>
+</body>
+</html>
